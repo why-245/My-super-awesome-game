@@ -81,7 +81,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7074065, 0, -4.575224)
 slot_data = SubResource("Resource_kwl8l")
 
 [node name="Area3D" parent="." unique_id=2121566427 instance=ExtResource("5_p70al")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.548298, 0.5, 0.7432959)
+transform = Transform3D(0.01875167, 0, -0.99982417, 0, 1, 0, 0.99982417, 0, 0.01875167, -2.548298, 0.5, 0.7432959)
 
 [node name="Player" parent="." unique_id=779760721 instance=ExtResource("1_5a7ea")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.095735, 0, -0.46323657)

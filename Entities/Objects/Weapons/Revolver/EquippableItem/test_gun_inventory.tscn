@@ -1,17 +1,7 @@
 [gd_scene format=3 uid="uid://bg4nd8vtqtr8g"]
 
 [ext_resource type="Script" uid="uid://cprmv20g8ta7" path="res://Entities/Objects/Weapons/Revolver/EquippableItem/test_gun_inventory.gd" id="1_0qbyt"]
-[ext_resource type="Shader" uid="uid://b4l4hv74cw7he" path="res://Common/object_shader.gdshader" id="2_4bs76"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4f5du"]
-render_priority = 0
-shader = ExtResource("2_4bs76")
-shader_parameter/vertex_wobble = 1.0
-shader_parameter/affine_mapping = 0.2
-
-[sub_resource type="BoxMesh" id="BoxMesh_jp0yl"]
-material = SubResource("ShaderMaterial_4f5du")
-size = Vector3(0.7, 0.3, 0.3)
+[ext_resource type="PackedScene" uid="uid://bia43to8symvu" path="res://Entities/Objects/Weapons/Revolver/Revolver_1.glb" id="2_4bs76"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5a1so"]
 size = Vector3(1, 0.7471924, 0.33911133)
@@ -22,14 +12,6 @@ script = ExtResource("1_0qbyt")
 max_ammo = 6
 bullet_count = 1
 shoot_cooldown = 0.2
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=859962570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11113489, 0.0066474974, 0)
-mesh = SubResource("BoxMesh_jp0yl")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=53510157]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.38595492, -0.19299673, 0)
-mesh = SubResource("BoxMesh_jp0yl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=904288710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0049278587, -0.12640393, -0.00045466423)
@@ -43,6 +25,9 @@ one_shot = true
 
 [node name="FireRateTimer" type="Timer" parent="." unique_id=1839009891]
 one_shot = true
+
+[node name="Revolver_1" parent="." unique_id=1895990177 instance=ExtResource("2_4bs76")]
+transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, 0.14622492, -0.24556798, 0)
 
 [connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="FireRateTimer" to="." method="_on_fire_rate_timer_timeout"]

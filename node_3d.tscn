@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://yc7hsucsqrx0"]
+
+[ext_resource type="PackedScene" uid="uid://c7u4wfjmtjda8" path="res://Systems/Dialogue/dialogue_trigger.tscn" id="1_a202f"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jp0yl"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5a1so"]
+
+[node name="Node3D" type="StaticBody3D" unique_id=1525519302 groups=["DialogueCharacters"]]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1460939260]
+mesh = SubResource("CapsuleMesh_jp0yl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=665762092]
+shape = SubResource("CapsuleShape3D_5a1so")
+
+[node name="DialogueTrigger" parent="." unique_id=714755734 instance=ExtResource("1_a202f")]

@@ -26,6 +26,7 @@ func  _process(_delta: float) -> void:
 				player.get_node("DialogueUi").start_dialogue(object.get_node("DialogueTrigger"), object)
 				
 			if object.is_in_group("PuzzleObject"):
+				player.update_player_pos()
 				get_tree().change_scene_to_file("res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle_scene.tscn")
 
 	else:

@@ -36,7 +36,7 @@ func shoot():
 		#fire_rate_timer.start(shoot_cooldown)
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_pressed("aim") and Input.is_action_just_pressed("shoot"):
+	if Input.is_action_pressed("RMB") and Input.is_action_just_pressed("LMB"):
 		shoot()
 	if Input.is_action_just_pressed("reload") and can_shoot == true:
 		reload()

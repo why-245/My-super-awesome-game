@@ -4,8 +4,8 @@ class_name Player
 @export var aiming_ray : AimingRay
 @export var inventory_data : InventoryData
 
-var  SPEED = 5.0
-var  sprint_speed = 10.00
+var SPEED = 5.0
+var sprint_speed = 10.00
 var current_speed = SPEED
 var rotation_speed = 10
 
@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	if Input.is_action_pressed("aim"):
+	if Input.is_action_pressed("RMB"):
 		look_at_aiming_ray()
 	
 	if Input.is_action_pressed("sprint"):
@@ -45,6 +45,9 @@ func auto_aim():
 	aiming_ray.rotation.x = 90
 
 func look_at_aiming_ray():
-	
 	%Body.look_at(aiming_ray.get_child(0).global_position)
 	%Body.rotation.x = 0
+
+func update_player_pos():
+	PlayerData.player_pos = global_position
+	PlayerData.player_rotation = global_rotation

@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bib1vc0pfo3y1"]
 
-[ext_resource type="Script" uid="uid://imsumaoyo7y4" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle_object.gd" id="1_3pmbu"]
 [ext_resource type="PackedScene" uid="uid://bagi4twhdpqxb" path="res://Entities/Objects/label_3d.tscn" id="2_naoss"]
 
 [sub_resource type="TubeTrailMesh" id="TubeTrailMesh_5a1so"]
@@ -9,7 +8,6 @@
 size = Vector3(1, 2.35437, 1)
 
 [node name="TestPuzzleObject" type="StaticBody3D" unique_id=932448275 groups=["PuzzleObject"]]
-script = ExtResource("1_3pmbu")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1113025920]
 mesh = SubResource("TubeTrailMesh_5a1so")

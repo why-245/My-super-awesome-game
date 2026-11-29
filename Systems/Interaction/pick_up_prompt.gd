@@ -1,5 +1,4 @@
 extends Control
-class_name PickUpPrompt
 
 @onready var player: Player = $".."
 @onready var texture_rect: TextureRect = $CanvasLayer/ColorRect/TextureRect

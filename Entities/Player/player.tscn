@@ -30,6 +30,7 @@ shader_parameter/affine_mapping = 0.2
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_jp0yl"]
 material = SubResource("ShaderMaterial_ap3xn")
+rings = 4
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lub02"]
 render_priority = 0

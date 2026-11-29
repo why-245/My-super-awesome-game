@@ -20,7 +20,7 @@ var speaker_names : Array[String]
 var speaker : StaticBody3D
 var can_continue : bool = true
 
-func start_dialogue(dialogue_trigger : DialogueTrigger , object : StaticBody3D):
+func start_dialogue(dialogue_trigger : DialogueTrigger , object : StaticBody3D) -> void:
 	_paws()
 	speaker = object
 	dialogue_scene = dialogue_trigger
@@ -37,15 +37,15 @@ func start_dialogue(dialogue_trigger : DialogueTrigger , object : StaticBody3D):
 		_play_text_animation(dialogue_texts[dialogue_scene.current_dialogue].length())
 	elif speaker.is_in_group("DialogueObject"):
 		object_dialogue()
+	elif speaker.is_in_group("DialogueCharacter"):
+		continue_character_dialogue()
 
-func object_dialogue():
+func object_dialogue() -> void:
 	if speaker.get_node("InteractionComponent").inventory_check(player.inventory_data) == true:
 		can_continue = true
 
-func continue_dialogue():
-	
+func continue_object_dialogue() -> void:
 	dialogue_scene.current_dialogue += 1
-	
 	if dialogue_scene.current_dialogue == 2:
 		_show_y_n_buttons()
 		
@@ -53,17 +53,23 @@ func continue_dialogue():
 	_play_text_animation(dialogue_texts[dialogue_scene.current_dialogue].length())
 	can_continue = false
 
+func continue_character_dialogue() -> void:
+	can_continue = true
+	dialogue_scene.current_dialogue += 1
+	dialogue_box.text = dialogue_texts[dialogue_scene.current_dialogue]
+	_play_text_animation(dialogue_texts[dialogue_scene.current_dialogue].length())
+
 func exit_dialogue():
 	canvas_layer.visible = false
 	_paws()
 
 func _on_continue_button_pressed() -> void:
 	if can_continue == true:
-		continue_dialogue()
+		continue_object_dialogue()
 	else:
 		exit_dialogue()
 
-func _on_y_button_pressed():
+func _on_y_button_pressed() -> void:
 	dialogue_scene.current_dialogue += 1
 	speaker.get_node("InteractionComponent").interact(player.inventory_data)
 	dialogue_box.text = dialogue_texts[dialogue_scene.current_dialogue]
@@ -74,7 +80,7 @@ func _on_y_button_pressed():
 func _on_n_button_pressed() -> void:
 	exit_dialogue()
 
-func _show_y_n_buttons():
+func _show_y_n_buttons() -> void:
 	n_button.disabled = false 
 	n_button.visible = true
 	y_button.disabled = false
@@ -82,7 +88,7 @@ func _show_y_n_buttons():
 	continue_button.disabled = true
 	continue_button.visible = false
 
-func _show_continue_button():
+func _show_continue_button() -> void:
 	n_button.disabled = true 
 	n_button.visible = false
 	y_button.disabled = true
@@ -90,16 +96,16 @@ func _show_continue_button():
 	continue_button.disabled = false
 	continue_button.visible = true
 
-func _play_text_animation(text_length : int):
+func _play_text_animation(text_length : int) -> void:
 	_set_text_speed(text_length)
 	animation_player.play("RESET")
 	animation_player.play("text_animation")
 
-func _set_text_speed(text_length : int):
+func _set_text_speed(text_length : int) -> void:
 	var max_length = 325.0
 	animation_player.speed_scale = (max_length - text_length)/ max_length
 
-func _paws():
+func _paws() -> void:
 	if get_tree().paused != true:
 		get_tree().paused = true
 	else: 

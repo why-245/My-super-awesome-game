@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SlotData" format=3 uid="uid://wcym55mtji3t"]
+
+[ext_resource type="Script" uid="uid://bwogat4tpt8fd" path="res://Systems/Inventory/slot_data.gd" id="1_7jhqc"]
+[ext_resource type="Script" uid="uid://dnjoorfqaw8cf" path="res://Systems/Inventory/Actions/test_action.gd" id="1_dlgfo"]
+[ext_resource type="Texture2D" uid="uid://e3idfbsxkwu2" path="res://key.png" id="2_bvkod"]
+[ext_resource type="Script" uid="uid://bq5oou3a1atok" path="res://Systems/Inventory/item_data.gd" id="3_n18c8"]
+
+[sub_resource type="Resource" id="Resource_dlgfo"]
+script = ExtResource("1_dlgfo")
+metadata/_custom_type_script = "uid://dnjoorfqaw8cf"
+
+[sub_resource type="Resource" id="Resource_a0jnb"]
+script = ExtResource("3_n18c8")
+item_name = "Key"
+item_description = "A very cool loking key"
+icon = ExtResource("2_bvkod")
+action_data = SubResource("Resource_dlgfo")
+action_type = 1
+metadata/_custom_type_script = "uid://bq5oou3a1atok"
+
+[resource]
+script = ExtResource("1_7jhqc")
+item_data = SubResource("Resource_a0jnb")
+metadata/_custom_type_script = "uid://bwogat4tpt8fd"

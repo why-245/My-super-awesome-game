@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://hsqivn0j0hvp"]
 
 [ext_resource type="Script" uid="uid://c35k1t2d375ug" path="res://Entities/Player/player.gd" id="1_l8h54"]
-[ext_resource type="Resource" uid="uid://brfku2wsae6dc" path="res://Systems/Inventory/inventory.tres" id="2_7a1se"]
 [ext_resource type="Script" uid="uid://da81riu5yk6sb" path="res://Entities/Player/player_interaction_controller.gd" id="2_lu8i8"]
 [ext_resource type="Shader" uid="uid://46gt7s52my6o" path="res://Common/post_processing.gdshader" id="3_lub02"]
 [ext_resource type="Shader" uid="uid://b4l4hv74cw7he" path="res://Common/object_shader.gdshader" id="3_x1y6q"]
-[ext_resource type="PackedScene" uid="uid://do0hh5ss78ihb" path="res://Systems/Inventory/ui/inventory.tscn" id="6_4wf4l"]
 [ext_resource type="Script" uid="uid://clao4ce7hxqln" path="res://Entities/Player/aim_ray.gd" id="7_7a1se"]
 [ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="8_7a1se"]
 [ext_resource type="PackedScene" uid="uid://ddsxgevojs1ro" path="res://Systems/Interaction/pick_up_prompt.tscn" id="9_lub02"]
+[ext_resource type="Script" uid="uid://p08rpprderws" path="res://Systems/Interaction/pick_up_prompt.gd" id="9_x1y6q"]
+[ext_resource type="PackedScene" uid="uid://du7ueoa7qc1o1" path="res://Systems/Inventory/ui/inventory_controller.tscn" id="10_ap3xn"]
 [ext_resource type="PackedScene" uid="uid://b1njxk5vj4hsq" path="res://Systems/Dialogue/dialogue_ui.tscn" id="10_x1y6q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5a1so"]
@@ -45,7 +45,6 @@ material = SubResource("ShaderMaterial_lub02")
 [node name="Player" type="CharacterBody3D" unique_id=779760721 node_paths=PackedStringArray("aiming_ray")]
 script = ExtResource("1_l8h54")
 aiming_ray = NodePath("AimingRay")
-inventory_data = ExtResource("2_7a1se")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1221979310]
 unique_name_in_owner = true
@@ -96,11 +95,15 @@ mesh = SubResource("SphereMesh_qiycr")
 [node name="Hand" type="Marker3D" parent="Body" unique_id=634554010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7752155, 0, -0.15180354)
 
-[node name="InventoryUi" parent="." unique_id=1888918583 instance=ExtResource("6_4wf4l")]
-visible = false
+[node name="InventoryController" parent="." unique_id=1294229111 instance=ExtResource("10_ap3xn")]
+metadata/_edit_use_anchors_ = true
+
+[node name="InventoryGrid" parent="InventoryController/InventoryUi" parent_id_path=PackedInt32Array(1294229111, 1888918583) index="1" unique_id=1156014012]
+metadata/_edit_use_anchors_ = true
 
 [node name="PickUpPrompt" parent="." unique_id=481478896 instance=ExtResource("9_lub02")]
+script = ExtResource("9_x1y6q")
 
 [node name="DialogueUi" parent="." unique_id=1072629136 instance=ExtResource("10_x1y6q")]
 
-[editable path="InventoryUi"]
+[editable path="InventoryController"]

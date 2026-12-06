@@ -15,6 +15,8 @@ var inventory_slot_id = -1
 var slot_filled: bool = false
 
 func set_slot_data(slot_data : SlotData) -> void:
+	if slot_data.item_data == null:
+		return
 	var item_data = slot_data.item_data
 	icon_slot.texture = item_data.icon
 	

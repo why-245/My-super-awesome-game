@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GameManager="*uid://c6llbq3axofb5"
+SaveLoad="*uid://c6llbq3axofb5"
 PlayerData="*uid://paw0fay8glsn"
 
 [display]

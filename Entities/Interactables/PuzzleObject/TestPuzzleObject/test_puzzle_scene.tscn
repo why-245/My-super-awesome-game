@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://blgxxgdx6h101" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle_scene.gd" id="1_hlrnl"]
 [ext_resource type="Resource" uid="uid://wcym55mtji3t" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle.tres" id="2_4egnw"]
-[ext_resource type="Script" uid="uid://bjbymmnpie5fl" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test.gd" id="3_4egnw"]
 [ext_resource type="Shader" uid="uid://b4l4hv74cw7he" path="res://Common/object_shader.gdshader" id="3_qsbas"]
 [ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="4_p1734"]
 [ext_resource type="Shader" uid="uid://46gt7s52my6o" path="res://Common/post_processing.gdshader" id="5_p1734"]
+[ext_resource type="PackedScene" uid="uid://ddsxgevojs1ro" path="res://Systems/Interaction/pick_up_prompt.tscn" id="6_ee053"]
+[ext_resource type="Script" uid="uid://djlgvc4754cyl" path="res://Systems/Interaction/fps_pick_up_prompt.gd" id="7_vofjf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jp0yl"]
 
@@ -55,95 +56,9 @@ mesh = SubResource("QuadMesh_5akmq")
 transform = Transform3D(0.33041495, 0.5877136, 0.7385247, 0.046620358, -0.79167914, 0.6091557, 0.9426837, -0.16684386, -0.28898203, 2.9234707, 3.7722814, -0.43567944)
 sky_mode = 1
 
-[node name="PickUpPrompt" type="Control" parent="." unique_id=1749774601]
+[node name="PickUpPrompt" parent="." unique_id=481478896 node_paths=PackedStringArray("object") instance=ExtResource("6_ee053")]
 visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("3_4egnw")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="PickUpPrompt" unique_id=1254755330]
-process_mode = 4
-visible = false
-
-[node name="ColorRect" type="ColorRect" parent="PickUpPrompt/CanvasLayer" unique_id=954839225]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -250.0
-offset_right = 250.0
-offset_bottom = 250.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.14639173, 0.14639173, 0.14639173, 1)
-
-[node name="TextureRect" type="TextureRect" parent="PickUpPrompt/CanvasLayer/ColorRect" unique_id=750319364]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -100.0
-offset_top = 83.0
-offset_right = 100.0
-offset_bottom = 283.0
-grow_horizontal = 2
-expand_mode = 1
-
-[node name="TextEdit" type="RichTextLabel" parent="PickUpPrompt/CanvasLayer/ColorRect" unique_id=644704712]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -217.0
-offset_right = 100.0
-offset_bottom = -177.0
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_stretch_ratio = 0.0
-autowrap_mode = 0
-horizontal_alignment = 1
-
-[node name="YButton" type="Button" parent="PickUpPrompt/CanvasLayer/ColorRect" unique_id=1076295722]
-process_mode = 3
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -225.0
-offset_top = 108.0
-offset_right = -25.0
-offset_bottom = 183.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "YES"
-
-[node name="NButton" type="Button" parent="PickUpPrompt/CanvasLayer/ColorRect" unique_id=536324225]
-process_mode = 3
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 25.0
-offset_top = 108.0
-offset_right = 225.0
-offset_bottom = 183.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "NO"
+script = ExtResource("7_vofjf")
+object = NodePath("../StaticBody3D")
 
 [connection signal="input_event" from="StaticBody3D" to="." method="_on_static_body_3d_input_event"]
-[connection signal="pressed" from="PickUpPrompt/CanvasLayer/ColorRect/YButton" to="PickUpPrompt" method="_on_y_button_pressed"]
-[connection signal="button_down" from="PickUpPrompt/CanvasLayer/ColorRect/NButton" to="PickUpPrompt" method="_on_n_button_button_down"]

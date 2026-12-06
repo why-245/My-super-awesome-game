@@ -1,10 +1,11 @@
 extends Control
 class_name InventoryController
 
-@onready var inventory_grid: Control = $InventoryGrid
+
+@onready var inventory_grid: Control = $InventoryUi/InventoryGrid
 @onready var context_menu: PopupMenu = PopupMenu.new()
-@onready var player: CharacterBody3D = $"../.."
-@onready var hand: Marker3D = $"../../Body/Hand"
+@onready var player: Player = $".."
+@onready var hand: Marker3D = $"../Body/Hand"
 
 @onready var slot_datas : Array = player.inventory_data.slot_datas
 @onready var inventory_data : InventoryData = player.inventory_data
@@ -35,6 +36,9 @@ func on_inventory_interact(index) -> void:
 			context_menu.add_item("Equip", 0)
 			context_menu.add_item("Inspect", 1)
 			
+		ActionData.ACTIONTYPE.KEY:
+			context_menu.add_item("USE", 0)
+			context_menu.add_item("Inspect", 1)
 	context_menu.set_meta("slot_id", index)
 	var mous_pos : Vector2 = get_viewport().get_mouse_position()
 	var rect : Rect2i = Rect2i(mous_pos.floor(), Vector2i(1, 1))

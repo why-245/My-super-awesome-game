@@ -1,7 +1,7 @@
 extends CanvasLayer
 class_name InventoryUI
 
-@onready var inventory_grid: Control = $InventoryController/InventoryGrid
+@onready var inventory_grid: Control = $InventoryGrid
 
 var equipped_slot : int = -1
 var item_position : int = 0

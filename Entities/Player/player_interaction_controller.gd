@@ -19,7 +19,7 @@ func  _process(_delta: float) -> void:
 					if children is ItemPickUpPrompt:
 						children.make_visible()
 		if Input.is_action_just_pressed("interact"):
-			if object.is_in_group("InventoryItems") == true and object.slot_data:
+			if object.is_in_group("InventoryItems") and object.slot_data:
 				player.get_node("PickUpPrompt").on_item_pick_up(object.slot_data, object)
 				
 			if object.is_in_group("DialogueObject"):

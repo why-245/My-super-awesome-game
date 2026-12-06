@@ -6,9 +6,12 @@ const KEY_TEST_GUN_AMMO_COUNT : String = "test_gun_ammo_count"
 @export var test_gun_ammo_count : int = 6
 @export var player_pos : Vector3
 @export var player_rotation : Vector3
-@export var player_inventory : InventoryData
+@export var player_inventory : InventoryData = InventoryData.new()
 
 var save_path_binary : String = "SaveGame/save_file.save"
+
+func _ready() -> void:
+	player_inventory.slot_datas.size()
 
 func save_player_data_binary() -> void:
 	var save_data : Dictionary = {
@@ -16,7 +19,7 @@ func save_player_data_binary() -> void:
 		KEY_TEST_GUN_AMMO_COUNT : test_gun_ammo_count
 		}
 		
-	var error : Error = GameManager.store_binary_file(save_data, save_path_binary, true)
+	var error : Error = SaveLoad.store_binary_file(save_data, save_path_binary, true)
 	if error != OK:
 		push_error("Save not work :(((((((((", " " ,error_string(error))
 	else:
@@ -24,7 +27,7 @@ func save_player_data_binary() -> void:
 
 func load_player_data_binary():
 	var save_data : Dictionary = {}
-	var error : Error = GameManager.open_binary_file(save_path_binary, save_data)
+	var error : Error = SaveLoad.open_binary_file(save_path_binary, save_data)
 	if error != OK:
 		push_error("Load Save not work :(((((((((", " " ,error_string(error))
 		return

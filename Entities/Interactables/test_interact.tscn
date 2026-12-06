@@ -23,7 +23,7 @@ script = ExtResource("1_6xup1")
 
 [node name="InteractionComponent" type="Node" parent="." unique_id=705658643]
 script = ExtResource("1_04ofg")
-key = "TestObject"
+key = "TestKey"
 metadata/_custom_type_script = "uid://w3xfcma58lia"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1331455199]
@@ -36,7 +36,7 @@ shape = SubResource("BoxShape3D_gwuso")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1355083, 0)
 
 [node name="DialogueTrigger" parent="." unique_id=714755734 node_paths=PackedStringArray("speaker") instance=ExtResource("5_km5h5")]
-dialogue_texts = Array[String](["Introduction text", "The door is locked maybe TestObject could unlock it", "Use TestObject to unlock door", "You unlocked the door"])
+dialogue_texts = Array[String](["Introduction text", "The door is locked maybe Key could unlock it", "Use TestObject to unlock door", "You unlocked the door"])
 speaker = NodePath("..")
 
 [connection signal="interacted" from="InteractionComponent" to="." method="_on_interaction_component_interacted"]

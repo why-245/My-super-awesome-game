@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://ddsxgevojs1ro"]
 
-[ext_resource type="Script" uid="uid://p08rpprderws" path="res://Systems/Interaction/pick_up_prompt.gd" id="1_fvbxu"]
-
 [node name="PickUpPrompt" type="Control" unique_id=481478896]
 layout_mode = 3
 anchors_preset = 15
@@ -9,7 +7,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_fvbxu")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1114576001]
 visible = false

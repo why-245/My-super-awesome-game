@@ -6,4 +6,5 @@ class_name World
 func _ready() -> void:
 	PlayerData.save_player_data_binary()
 	player.global_position = PlayerData.player_pos
+	player.inventory_data = PlayerData.player_inventory
 	#player.global_rotation = PlayerData.player_rotation

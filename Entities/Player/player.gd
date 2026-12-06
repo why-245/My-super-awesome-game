@@ -2,7 +2,7 @@ extends CharacterBody3D
 class_name Player
 
 @export var aiming_ray : AimingRay
-@export var inventory_data : InventoryData
+@export var inventory_data : InventoryData = PlayerData.player_inventory
 
 var SPEED = 5.0
 var sprint_speed = 10.00
@@ -51,3 +51,9 @@ func look_at_aiming_ray():
 func update_player_pos():
 	PlayerData.player_pos = global_position
 	PlayerData.player_rotation = global_rotation
+
+func load_player_data_inv() -> void:
+	inventory_data = PlayerData.player_inventory
+
+func save_player_data_inv() -> void:
+	PlayerData.player_inventory = inventory_data

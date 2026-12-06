@@ -4,8 +4,9 @@ class_name InventoryData
 signal inventory_updated(inventory_data : InventoryData)
 signal inventory_interact(inventory_data : InventoryData, index : int, button : int)
 
-@export var slot_datas : Array[SlotData]
- 
+@export var slot_datas : Array[SlotData] = [null,null,null,null,null,null,null,null]
+@export var inv_size : int = 8
+
 func on_slot_clicked(index : int) -> void:
 	inventory_interact.emit(self, index)
 
@@ -19,6 +20,7 @@ func use_slot_data(slot_id : int, amount : int) -> void:
 func pick_up_slot_data(slot_data : SlotData) -> bool:
 	for index in slot_datas.size():
 		if slot_datas[index] and slot_datas[index].can_merge_with(slot_data):
+			print("sgegesegdgsesgeseg")
 			slot_datas[index].merge_with(slot_data)
 			inventory_updated.emit(self)
 			return true

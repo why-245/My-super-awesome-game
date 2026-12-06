@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://d04mcn1vjpx8h"]
+
+[ext_resource type="Script" uid="uid://blgxxgdx6h101" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle_scene.gd" id="1_hlrnl"]
+[ext_resource type="Resource" uid="uid://wcym55mtji3t" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle.tres" id="2_4egnw"]
+[ext_resource type="Shader" uid="uid://b4l4hv74cw7he" path="res://Common/object_shader.gdshader" id="3_qsbas"]
+[ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="4_p1734"]
+[ext_resource type="Shader" uid="uid://46gt7s52my6o" path="res://Common/post_processing.gdshader" id="5_p1734"]
+[ext_resource type="PackedScene" uid="uid://ddsxgevojs1ro" path="res://Systems/Interaction/pick_up_prompt.tscn" id="6_ee053"]
+[ext_resource type="Script" uid="uid://djlgvc4754cyl" path="res://Systems/Interaction/fps_pick_up_prompt.gd" id="7_vofjf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jp0yl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ee053"]
+render_priority = 0
+shader = ExtResource("3_qsbas")
+shader_parameter/colour_texture = ExtResource("4_p1734")
+shader_parameter/vertex_wobble = 1.0
+shader_parameter/affine_mapping = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_5a1so"]
+material = SubResource("ShaderMaterial_ee053")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vofjf"]
+render_priority = -1
+shader = ExtResource("5_p1734")
+shader_parameter/dithered_amount = 0.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_5akmq"]
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="TestPuzzleScene" type="Node3D" unique_id=543975042]
+script = ExtResource("1_hlrnl")
+slot_data = ExtResource("2_4egnw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1800488674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5526792, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=537488840]
+shape = SubResource("BoxShape3D_jp0yl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1603138414]
+mesh = SubResource("BoxMesh_5a1so")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=928468551]
+transform = Transform3D(1, 0, 0, 0, 0.88621676, 0.4632708, 0, -0.4632708, 0.88621676, 0, 2, 2)
+
+[node name="ScreenQuad" type="MeshInstance3D" parent="Camera3D" unique_id=1944248904]
+process_priority = 1
+transform = Transform3D(1, 0, 0, 0, 0.88621676, -0.4632708, 0, 0.4632708, 0.88621676, 0, -2.9063013, 1.2424974)
+material_override = SubResource("ShaderMaterial_vofjf")
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_5akmq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=437660191]
+transform = Transform3D(0.33041495, 0.5877136, 0.7385247, 0.046620358, -0.79167914, 0.6091557, 0.9426837, -0.16684386, -0.28898203, 2.9234707, 3.7722814, -0.43567944)
+sky_mode = 1
+
+[node name="PickUpPrompt" parent="." unique_id=481478896 node_paths=PackedStringArray("object") instance=ExtResource("6_ee053")]
+visible = false
+script = ExtResource("7_vofjf")
+object = NodePath("../StaticBody3D")
+
+[node name="Control" type="Control" parent="." unique_id=650946583]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Top" type="Control" parent="Control" unique_id=1337137783]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+
+[node name="Bottom" type="Control" parent="Control" unique_id=1526674345]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Left" type="Control" parent="Control" unique_id=1798943816]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 100.0
+grow_vertical = 2
+
+[node name="Right" type="Control" parent="Control" unique_id=1225992494]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[connection signal="input_event" from="StaticBody3D" to="." method="_on_static_body_3d_input_event"]
+[connection signal="mouse_entered" from="Control/Top" to="." method="_on_top_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Bottom" to="." method="_on_bottom_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Left" to="." method="_on_left_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Right" to="." method="_on_right_mouse_entered"]

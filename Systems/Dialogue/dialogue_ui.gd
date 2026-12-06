@@ -8,7 +8,7 @@ class_name DialogueUi
 @onready var dialogue_box: RichTextLabel = $CanvasLayer/DialogueText
 @onready var name_box: RichTextLabel = $CanvasLayer/NameText
 
-@onready var continue_button: Button = $CanvasLayer/ContinueButton
+@onready var continue_button: TextureButton = $CanvasLayer/ContinueButton
 @onready var n_button: Button = $CanvasLayer/NButton
 @onready var y_button: Button = $CanvasLayer/YButton
 
@@ -19,6 +19,10 @@ var speaker_names : Array[String]
 
 var speaker : StaticBody3D
 var can_continue : bool = true
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("ESC"):
+		exit_dialogue()
 
 func start_dialogue(dialogue_trigger : DialogueTrigger , object : StaticBody3D) -> void:
 	_paws()
@@ -60,6 +64,7 @@ func continue_character_dialogue() -> void:
 	_play_text_animation(dialogue_texts[dialogue_scene.current_dialogue].length())
 
 func exit_dialogue():
+	animation_player.play("RESET")
 	canvas_layer.visible = false
 	_paws()
 

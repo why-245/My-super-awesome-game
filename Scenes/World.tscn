@@ -5,10 +5,7 @@
 [ext_resource type="Script" uid="uid://drc8lka0wplo5" path="res://Scenes/world.gd" id="1_7yo87"]
 [ext_resource type="PackedScene" uid="uid://b3uyeslqdc5pc" path="res://Entities/Objects/InventoryItems/test_object3D.tscn" id="3_5a7ea"]
 [ext_resource type="PackedScene" uid="uid://bo687mdoqyi4" path="res://Entities/Enemies/test_enemy.tscn" id="4_gjpho"]
-[ext_resource type="Script" uid="uid://dnjoorfqaw8cf" path="res://Systems/Inventory/Actions/test_action.gd" id="4_uo7di"]
-[ext_resource type="Script" uid="uid://bq5oou3a1atok" path="res://Systems/Inventory/item_data.gd" id="5_kn06e"]
 [ext_resource type="PackedScene" uid="uid://bp3scjjaou7ky" path="res://Entities/Objects/Weapons/Revolver/InventoryItem/test_gun.tscn" id="5_p70al"]
-[ext_resource type="Script" uid="uid://bwogat4tpt8fd" path="res://Systems/Inventory/slot_data.gd" id="6_7yo87"]
 [ext_resource type="PackedScene" uid="uid://dncj2m1k0qelj" path="res://Entities/Interactables/test_interact.tscn" id="6_45d1s"]
 [ext_resource type="PackedScene" uid="uid://bib1vc0pfo3y1" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle_object.tscn" id="10_kn06e"]
 
@@ -33,28 +30,6 @@ size = Vector2(20, 20)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ex4vr"]
 
-[sub_resource type="Resource" id="Resource_ti1bm"]
-script = ExtResource("4_uo7di")
-metadata/_custom_type_script = "uid://dnjoorfqaw8cf"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_op4cu"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
-
-[sub_resource type="Resource" id="Resource_8l3nt"]
-script = ExtResource("5_kn06e")
-item_name = "TestObject"
-item_description = "A very cool looking object"
-stackable = true
-icon = SubResource("CompressedTexture2D_op4cu")
-action_data = SubResource("Resource_ti1bm")
-action_type = 1
-metadata/_custom_type_script = "uid://bq5oou3a1atok"
-
-[sub_resource type="Resource" id="Resource_kwl8l"]
-script = ExtResource("6_7yo87")
-item_data = SubResource("Resource_8l3nt")
-metadata/_custom_type_script = "uid://bwogat4tpt8fd"
-
 [node name="World" type="Node3D" unique_id=1918096829]
 script = ExtResource("1_7yo87")
 
@@ -74,26 +49,31 @@ mesh = SubResource("PlaneMesh_f1bq1")
 shape = SubResource("WorldBoundaryShape3D_ex4vr")
 
 [node name="TestEnemy" parent="." unique_id=1226870746 instance=ExtResource("4_gjpho")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1833363, 1, 6.2491446)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.1833363, 0.07887912, 6.2491446)
 
-[node name="StaticBody3D3" parent="." unique_id=62076919 instance=ExtResource("3_5a7ea")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7074065, 0, -4.575224)
-slot_data = SubResource("Resource_kwl8l")
+[node name="Label3D2" type="Label3D" parent="TestEnemy" unique_id=1426164296]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.503901, 0.60047555, 1.4573245)
+render_priority = 1
+outline_render_priority = 0
+text = "Shoot me!!!
+"
+font_size = 41
+outline_size = 18
 
-[node name="Area3D" parent="." unique_id=2121566427 instance=ExtResource("5_p70al")]
+[node name="GUN" parent="." unique_id=2121566427 instance=ExtResource("5_p70al")]
 transform = Transform3D(0.01875167, 0, -0.99982417, 0, 1, 0, 0.99982417, 0, 0.01875167, -2.548298, 0.5, 0.7432959)
 
 [node name="Player" parent="." unique_id=779760721 instance=ExtResource("1_5a7ea")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.095735, 0, -0.46323657)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.095735, 0, -0.4361961)
 
-[node name="TestInteract" parent="." unique_id=156282646 instance=ExtResource("6_45d1s")]
+[node name="Door" parent="." unique_id=156282646 instance=ExtResource("6_45d1s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8661013, 1, -4.308812)
 
-[node name="StaticBody3D" parent="." unique_id=1356959874 instance=ExtResource("3_5a7ea")]
+[node name="IDKSOMETHINGIG" parent="." unique_id=1356959874 instance=ExtResource("3_5a7ea")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.229293, 0, 2.3514247)
 
 [node name="TestPuzzleObject" parent="." unique_id=932448275 instance=ExtResource("10_kn06e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3263497, 0.5, 6.2060556)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7222, 0.5, -3.8530407)
 
 [node name="Label3D" type="Label3D" parent="." unique_id=311980948]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3.4476821, 1.6004755, 0)

@@ -3,25 +3,26 @@
 [ext_resource type="Script" uid="uid://utiee4d75haf" path="res://Entities/Enemies/test_enemy.gd" id="1_anj6l"]
 [ext_resource type="PackedScene" uid="uid://bwgjjywgtjdc4" path="res://Systems/Combat/aim_target.tscn" id="1_j65qv"]
 [ext_resource type="PackedScene" uid="uid://dxr1jktnkdhya" path="res://Systems/Combat/health_component.tscn" id="2_5005p"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_jp0yl"]
+[ext_resource type="PackedScene" uid="uid://dol5rlw2v0n41" path="res://Entities/Enemies/Character14.glb" id="4_trp07"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jp0yl"]
 
 [node name="TestEnemy" type="AnimatableBody3D" unique_id=1226870746]
 script = ExtResource("1_anj6l")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1224323139]
-mesh = SubResource("CapsuleMesh_jp0yl")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925356366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_jp0yl")
 
 [node name="AimTarget" parent="." unique_id=605460931 node_paths=PackedStringArray("health_component") instance=ExtResource("1_j65qv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 health_component = NodePath("../HealthComponent")
 
 [node name="HealthComponent" parent="." unique_id=1755143760 instance=ExtResource("2_5005p")]
 max_health = 100.0
+
+[node name="Character14" parent="." unique_id=978630279 instance=ExtResource("4_trp07")]
+transform = Transform3D(2, 0, 0, 0, 1.5, 0, 0, 0, 2, 0, 0, 0)
 
 [connection signal="damage_taken" from="HealthComponent" to="AimTarget" method="_on_health_component_damage_taken"]
 [connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]

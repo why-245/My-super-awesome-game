@@ -87,7 +87,7 @@ text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod 
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="ContinueButton" type="Button" parent="CanvasLayer" unique_id=2062675970]
+[node name="ContinueButton" type="TextureButton" parent="CanvasLayer" unique_id=1294842817]
 custom_minimum_size = Vector2(50, 180)
 custom_maximum_size = Vector2(50, 180)
 anchors_preset = 3
@@ -95,22 +95,15 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -60.0
+offset_left = -78.0
 offset_top = -190.0
-offset_right = -10.0
+offset_right = -28.0
 offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/ContinueButton" unique_id=1882892044]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_eavhk")
-expand_mode = 1
+scale = Vector2(1.425707, 0.994662)
+texture_normal = ExtResource("1_eavhk")
+stretch_mode = 0
 
 [node name="YButton" type="Button" parent="CanvasLayer" unique_id=988537844]
 process_mode = 3

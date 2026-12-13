@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://du7ueoa7qc1o1"]
+
+[ext_resource type="Script" uid="uid://d2c0j8wvhdd0r" path="res://Systems/Inventory/InvUi/inventory_controller.gd" id="1_som81"]
+[ext_resource type="Script" uid="uid://d2odb8ou7dmy4" path="res://Systems/Inventory/InvUi/inventory_ui.gd" id="3_7bprb"]
+[ext_resource type="Script" uid="uid://c1oon7hi2kve8" path="res://Systems/Inventory/InvUi/inventory_grid.gd" id="3_v8hql"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_som81"]
+bg_color = Color(0.13148709, 0.13148709, 0.13148709, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bprb"]
+bg_color = Color(0.19434926, 0.19434929, 0.19434917, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qiycr"]
+bg_color = Color(0.0965974, 0.0965974, 0.0965974, 0.41568628)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5a1so"]
+bg_color = Color(0.00044741033, 0.00044741033, 0.00044741033, 0.56078434)
+
+[node name="InventoryController" type="Control" unique_id=1294229111]
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_som81")
+
+[node name="InventoryUi" type="CanvasLayer" parent="." unique_id=1888918583]
+process_mode = 3
+visible = false
+script = ExtResource("3_7bprb")
+
+[node name="BottomContainer" type="HBoxContainer" parent="InventoryUi" unique_id=1576784801]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Panel" type="Panel" parent="InventoryUi/BottomContainer" unique_id=1583025779]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_som81")
+
+[node name="Label" type="Label" parent="InventoryUi/BottomContainer/Panel" unique_id=1908460383]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLACEHOLDER MENU"
+
+[node name="TopContainer" type="Panel" parent="InventoryUi" unique_id=1299775072]
+offset_right = 1280.0
+offset_bottom = 250.0
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_som81")
+
+[node name="Status" type="Button" parent="InventoryUi/TopContainer" unique_id=927081978]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 67.0
+offset_top = -53.0
+offset_right = 367.0
+offset_bottom = 47.0
+grow_vertical = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_7bprb")
+action_mode = 0
+text = "Map
+"
+
+[node name="Inventory" type="Button" parent="InventoryUi/TopContainer" unique_id=671032758]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -158.0
+offset_top = -53.0
+offset_right = 142.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_7bprb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qiycr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5a1so")
+action_mode = 0
+text = "Inventory
+"
+
+[node name="Notes" type="Button" parent="InventoryUi/TopContainer" unique_id=1892323430]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -383.0
+offset_top = -53.0
+offset_right = -83.0
+offset_bottom = 47.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_7bprb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qiycr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5a1so")
+action_mode = 0
+text = "Notes
+"
+
+[node name="InventoryGrid" type="Control" parent="InventoryUi" unique_id=1156014012]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_rotation = 6.2831855
+mouse_filter = 2
+script = ExtResource("3_v8hql")
+
+[connection signal="pressed" from="InventoryUi/TopContainer/Status" to="." method="_on_status_pressed"]
+[connection signal="pressed" from="InventoryUi/TopContainer/Inventory" to="." method="_on_inventory_pressed"]
+[connection signal="pressed" from="InventoryUi/TopContainer/Notes" to="." method="_on_notes_pressed"]

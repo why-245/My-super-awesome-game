@@ -20,10 +20,13 @@ func  _process(_delta: float) -> void:
 						children.make_visible()
 		if Input.is_action_just_pressed("interact"):
 			if object.is_in_group("InventoryItems") and object.slot_data:
-				player.get_node("PickUpPrompt").on_item_pick_up(object.slot_data, object)
+				player.get_node("Ui/PickUpPrompt").on_item_pick_up(object.slot_data, object)
+				
+			if object.is_in_group("Notes") and object.note_data.text.size() > 0:
+				player.get_node("Ui/NoteViewer").show_note(object.note_data)
 				
 			if object.is_in_group("DialogueObject"):
-				player.get_node("DialogueUi").start_dialogue(object.get_node("DialogueTrigger"), object)
+				player.get_node("Ui/DialogueUi").start_dialogue(object.get_node("DialogueTrigger"), object)
 				
 			if object.is_in_group("PuzzleObject"):
 				player.update_player_pos()

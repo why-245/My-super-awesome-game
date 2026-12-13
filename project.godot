@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="My super awesome game"
-run/main_scene="uid://dclom21b6c1yb"
+run/main_scene="uid://bbbvcbw2cq87y"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -39,6 +39,7 @@ Interactables=""
 DialogueObject=""
 PuzzleObject=""
 DialogueCharacters=""
+Notes=""
 
 [input]
 

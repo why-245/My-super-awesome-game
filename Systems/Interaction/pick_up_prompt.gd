@@ -1,6 +1,6 @@
 extends Control
 
-@onready var player: Player = $".."
+@onready var player: Player = $"../.."
 @onready var texture_rect: TextureRect = $CanvasLayer/ColorRect/TextureRect
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var text_edit: RichTextLabel = $CanvasLayer/ColorRect/TextEdit

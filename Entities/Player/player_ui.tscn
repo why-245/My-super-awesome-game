@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://dpm80s6vhibev"]
+
+[ext_resource type="PackedScene" uid="uid://du7ueoa7qc1o1" path="res://Systems/Inventory/InvUi/inventory_controller.tscn" id="1_khhxq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f7l4j"]
+bg_color = Color(0.13148709, 0.13148709, 0.13148709, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xupga"]
+bg_color = Color(0.19434926, 0.19434929, 0.19434917, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ediu0"]
+bg_color = Color(0.0965974, 0.0965974, 0.0965974, 0.41568628)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n68j7"]
+bg_color = Color(0.00044741033, 0.00044741033, 0.00044741033, 0.56078434)
+
+[node name="PlayerUi" type="Control" unique_id=1464577864]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2028987442]
+
+[node name="BottomContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=2071972984]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -97.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Panel" type="Panel" parent="CanvasLayer/BottomContainer" unique_id=538738009]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_f7l4j")
+
+[node name="Label" type="Label" parent="CanvasLayer/BottomContainer/Panel" unique_id=1593876823]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLACEHOLDER MENU"
+
+[node name="TopContainer" type="Panel" parent="CanvasLayer" unique_id=209611657]
+offset_right = 1280.0
+offset_bottom = 250.0
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_f7l4j")
+
+[node name="Status" type="Button" parent="CanvasLayer/TopContainer" unique_id=1287929574]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 67.0
+offset_top = -53.0
+offset_right = 367.0
+offset_bottom = 47.0
+grow_vertical = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_xupga")
+action_mode = 0
+text = "Map
+"
+
+[node name="Inventory" type="Button" parent="CanvasLayer/TopContainer" unique_id=449212723]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -158.0
+offset_top = -53.0
+offset_right = 142.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_xupga")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ediu0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_n68j7")
+action_mode = 0
+text = "Inventory
+"
+
+[node name="Notes" type="Button" parent="CanvasLayer/TopContainer" unique_id=982022637]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -383.0
+offset_top = -53.0
+offset_right = -83.0
+offset_bottom = 47.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_xupga")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ediu0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_n68j7")
+action_mode = 0
+text = "Notes
+"
+
+[node name="InventoryController" parent="." unique_id=1294229111 instance=ExtResource("1_khhxq")]
+layout_mode = 1
+
+[editable path="InventoryController"]

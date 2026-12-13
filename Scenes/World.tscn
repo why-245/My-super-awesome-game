@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bo687mdoqyi4" path="res://Entities/Enemies/test_enemy.tscn" id="4_gjpho"]
 [ext_resource type="PackedScene" uid="uid://bp3scjjaou7ky" path="res://Entities/Objects/Weapons/Revolver/InventoryItem/test_gun.tscn" id="5_p70al"]
 [ext_resource type="PackedScene" uid="uid://dncj2m1k0qelj" path="res://Entities/Interactables/test_interact.tscn" id="6_45d1s"]
+[ext_resource type="PackedScene" uid="uid://cks5sus5gnkau" path="res://Systems/Notes/TestNote/test_note.tscn" id="9_uo7di"]
 [ext_resource type="PackedScene" uid="uid://bib1vc0pfo3y1" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle_object.tscn" id="10_kn06e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o3h3i"]
@@ -51,15 +52,6 @@ shape = SubResource("WorldBoundaryShape3D_ex4vr")
 [node name="TestEnemy" parent="." unique_id=1226870746 instance=ExtResource("4_gjpho")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.1833363, 0.07887912, 6.2491446)
 
-[node name="Label3D2" type="Label3D" parent="TestEnemy" unique_id=1426164296]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.503901, 0.60047555, 1.4573245)
-render_priority = 1
-outline_render_priority = 0
-text = "Shoot me!!!
-"
-font_size = 41
-outline_size = 18
-
 [node name="GUN" parent="." unique_id=2121566427 instance=ExtResource("5_p70al")]
 transform = Transform3D(0.01875167, 0, -0.99982417, 0, 1, 0, 0.99982417, 0, 0.01875167, -2.548298, 0.5, 0.7432959)
 
@@ -82,3 +74,6 @@ outline_render_priority = 0
 text = "Shooting range"
 font_size = 41
 outline_size = 18
+
+[node name="TestNote" parent="." unique_id=775326342 instance=ExtResource("9_uo7di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34151077, 0.5, 4.2092605)

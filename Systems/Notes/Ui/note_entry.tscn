@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dyg30osxdpqwy"]
+
+[ext_resource type="Script" uid="uid://51goae01dtcu" path="res://Systems/Notes/Ui/note_entry.gd" id="1_wo2p3"]
+
+[node name="NoteEntry" type="Button" unique_id=340594024]
+custom_minimum_size = Vector2(1000, 100)
+offset_right = 1000.0
+offset_bottom = 100.0
+text = "erhrehyerhsrhes"
+script = ExtResource("1_wo2p3")

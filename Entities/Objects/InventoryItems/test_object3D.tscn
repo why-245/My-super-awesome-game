@@ -3,15 +3,15 @@
 [ext_resource type="Script" uid="uid://d3qnik66jrj6q" path="res://Entities/Objects/InventoryItems/test_object_3d.gd" id="1_8t5nf"]
 [ext_resource type="Shader" uid="uid://b4l4hv74cw7he" path="res://Common/object_shader.gdshader" id="2_01df6"]
 [ext_resource type="PackedScene" uid="uid://bagi4twhdpqxb" path="res://Entities/Objects/label_3d.tscn" id="2_8t5nf"]
-[ext_resource type="Resource" uid="uid://cnldp3h0t8tu0" path="res://Entities/Objects/InventoryItems/test_object.tres" id="2_71ew1"]
+[ext_resource type="Script" uid="uid://dnjoorfqaw8cf" path="res://Systems/Inventory/Actions/test_action.gd" id="2_fs583"]
 [ext_resource type="Texture2D" uid="uid://vgv0fed2fvfs" path="res://missing_textures.1-1785952419.png" id="3_8t5nf"]
+[ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="3_xqgcn"]
 [ext_resource type="Script" uid="uid://bwogat4tpt8fd" path="res://Systems/Inventory/slot_data.gd" id="4_xqgcn"]
+[ext_resource type="Script" uid="uid://bq5oou3a1atok" path="res://Systems/Inventory/item_data.gd" id="5_ij3db"]
 
-[sub_resource type="Resource" id="Resource_a2l3m"]
-script = ExtResource("4_xqgcn")
-item_data = ExtResource("2_71ew1")
-quantity = 7
-metadata/_custom_type_script = "uid://bwogat4tpt8fd"
+[sub_resource type="Resource" id="Resource_7a1se"]
+script = ExtResource("2_fs583")
+metadata/_custom_type_script = "uid://dnjoorfqaw8cf"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_01df6"]
 render_priority = 0
@@ -23,6 +23,23 @@ shader_parameter/affine_mapping = 1.0
 [sub_resource type="BoxMesh" id="BoxMesh_71ew1"]
 material = SubResource("ShaderMaterial_01df6")
 size = Vector3(1, 1.8283081, 1)
+
+[sub_resource type="Resource" id="Resource_uawov"]
+script = ExtResource("5_ij3db")
+item_name = "TestObject"
+item_description = "A very cool looking object"
+stackable = true
+icon = ExtResource("3_xqgcn")
+item_mesh = SubResource("BoxMesh_71ew1")
+action_data = SubResource("Resource_7a1se")
+action_type = 1
+metadata/_custom_type_script = "uid://bq5oou3a1atok"
+
+[sub_resource type="Resource" id="Resource_a2l3m"]
+script = ExtResource("4_xqgcn")
+item_data = SubResource("Resource_uawov")
+quantity = 7
+metadata/_custom_type_script = "uid://bwogat4tpt8fd"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5a1so"]
 size = Vector3(1, 3.770996, 1)

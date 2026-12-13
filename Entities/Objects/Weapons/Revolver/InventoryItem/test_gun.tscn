@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://5ufn01jqdf4" path="res://Entities/Objects/Weapons/Revolver/InventoryItem/gun.gd" id="1_rn6i7"]
 [ext_resource type="Resource" uid="uid://cnqrio77yfnj" path="res://Entities/Objects/Weapons/Revolver/InventoryItem/gun.tres" id="2_efccy"]
 [ext_resource type="PackedScene" uid="uid://bagi4twhdpqxb" path="res://Entities/Objects/label_3d.tscn" id="3_jalg8"]
-[ext_resource type="PackedScene" uid="uid://bia43to8symvu" path="res://Entities/Objects/Weapons/Revolver/Revolver_1.glb" id="4_n5372"]
+[ext_resource type="PackedScene" uid="uid://bqm6yj5o7fwt2" path="res://Entities/Objects/Weapons/Revolver/Revolver_1.glb" id="4_n5372"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jp0yl"]
 size = Vector3(1, 2.779419, 1)
@@ -20,5 +20,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8897095, 0)
 shape = SubResource("BoxShape3D_jp0yl")
 
-[node name="Revolver_1" parent="." unique_id=1895990177 instance=ExtResource("4_n5372")]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.117219806, 0.43382484, 0)
+[node name="Revolver_1" parent="." unique_id=1865942077 instance=ExtResource("4_n5372")]
+transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 0, 0, 0)
+
+[editable path="Revolver_1"]

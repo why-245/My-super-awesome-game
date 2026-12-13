@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bg4nd8vtqtr8g"]
 
 [ext_resource type="Script" uid="uid://cprmv20g8ta7" path="res://Entities/Objects/Weapons/Revolver/EquippableItem/test_gun_inventory.gd" id="1_0qbyt"]
-[ext_resource type="PackedScene" uid="uid://bia43to8symvu" path="res://Entities/Objects/Weapons/Revolver/Revolver_1.glb" id="2_4bs76"]
+[ext_resource type="PackedScene" uid="uid://bqm6yj5o7fwt2" path="res://Entities/Objects/Weapons/Revolver/Revolver_1.glb" id="2_4bs76"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5a1so"]
 size = Vector3(1, 0.7471924, 0.33911133)
@@ -26,8 +26,10 @@ one_shot = true
 [node name="FireRateTimer" type="Timer" parent="." unique_id=1839009891]
 one_shot = true
 
-[node name="Revolver_1" parent="." unique_id=1895990177 instance=ExtResource("2_4bs76")]
-transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, 0.14622492, -0.24556798, 0)
+[node name="Revolver_1" parent="." unique_id=1865942077 instance=ExtResource("2_4bs76")]
+transform = Transform3D(3.8941437e-08, 0, -0.2, 0, 0.2, 0, 0.2, 0, 3.8941437e-08, 0, -0.33650956, -0.14218487)
 
 [connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="FireRateTimer" to="." method="_on_fire_rate_timer_timeout"]
+
+[editable path="Revolver_1"]

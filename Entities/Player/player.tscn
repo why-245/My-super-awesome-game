@@ -8,8 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="8_7a1se"]
 [ext_resource type="PackedScene" uid="uid://ddsxgevojs1ro" path="res://Systems/Interaction/pick_up_prompt.tscn" id="9_lub02"]
 [ext_resource type="Script" uid="uid://p08rpprderws" path="res://Systems/Interaction/pick_up_prompt.gd" id="9_x1y6q"]
-[ext_resource type="PackedScene" uid="uid://du7ueoa7qc1o1" path="res://Systems/Inventory/ui/inventory_controller.tscn" id="10_ap3xn"]
+[ext_resource type="PackedScene" uid="uid://du7ueoa7qc1o1" path="res://Systems/Inventory/InvUi/inventory_controller.tscn" id="10_ap3xn"]
 [ext_resource type="PackedScene" uid="uid://b1njxk5vj4hsq" path="res://Systems/Dialogue/dialogue_ui.tscn" id="10_x1y6q"]
+[ext_resource type="PackedScene" uid="uid://yvrw8m7rjh0p" path="res://Systems/Notes/note_viewer.tscn" id="11_ap3xn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5a1so"]
 render_priority = -1
@@ -49,9 +50,10 @@ aiming_ray = NodePath("AimingRay")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1221979310]
 unique_name_in_owner = true
 transform = Transform3D(1, 1.4771861e-07, -9.3542404e-08, -5.9487104e-09, 0.5634346, 0.8261607, 1.7474432e-07, -0.8261607, 0.5634346, 0, 6.266345, 3.233714)
+cull_mask = 1048573
 projection = 1
 fov = 104.06249
-size = 10.0
+size = 9.101
 far = 4000.8
 
 [node name="ScreenQuad" type="MeshInstance3D" parent="." unique_id=1502061037]
@@ -95,15 +97,30 @@ mesh = SubResource("SphereMesh_qiycr")
 [node name="Hand" type="Marker3D" parent="Body" unique_id=634554010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7752155, 0, -0.15180354)
 
-[node name="InventoryController" parent="." unique_id=1294229111 instance=ExtResource("10_ap3xn")]
+[node name="Ui" type="Control" parent="." unique_id=844378028]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InventoryController" parent="Ui" unique_id=1294229111 instance=ExtResource("10_ap3xn")]
+layout_mode = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="InventoryGrid" parent="InventoryController/InventoryUi" parent_id_path=PackedInt32Array(1294229111, 1888918583) index="1" unique_id=1156014012]
+[node name="InventoryGrid" parent="Ui/InventoryController/InventoryUi" parent_id_path=PackedInt32Array(1294229111, 1888918583) index="2" unique_id=1156014012]
 metadata/_edit_use_anchors_ = true
 
-[node name="PickUpPrompt" parent="." unique_id=481478896 instance=ExtResource("9_lub02")]
+[node name="PickUpPrompt" parent="Ui" unique_id=481478896 instance=ExtResource("9_lub02")]
+layout_mode = 1
 script = ExtResource("9_x1y6q")
 
-[node name="DialogueUi" parent="." unique_id=1072629136 instance=ExtResource("10_x1y6q")]
+[node name="DialogueUi" parent="Ui" unique_id=1072629136 instance=ExtResource("10_x1y6q")]
+layout_mode = 1
 
-[editable path="InventoryController"]
+[node name="NoteViewer" parent="Ui" unique_id=2006691892 instance=ExtResource("11_ap3xn")]
+layout_mode = 1
+
+[editable path="Ui/InventoryController"]

@@ -5,7 +5,6 @@ signal inventory_updated(inventory_data : InventoryData)
 signal inventory_interact(inventory_data : InventoryData, index : int, button : int)
 
 @export var slot_datas : Array[SlotData] = [null,null,null,null,null,null,null,null]
-@export var inv_size : int = 8
 
 func on_slot_clicked(index : int) -> void:
 	inventory_interact.emit(self, index)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbbvcbw2cq87y"]
 
-[ext_resource type="Script" uid="uid://cr7cjduvlq4d2" path="res://start_screen.gd" id="1_ncxyx"]
+[ext_resource type="Script" uid="uid://cr7cjduvlq4d2" path="res://Systems/StartScreen/start_screen.gd" id="1_ncxyx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jp0yl"]
 bg_color = Color(0.06532294, 0.06532294, 0.06532294, 1)

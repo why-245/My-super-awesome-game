@@ -5,31 +5,40 @@ extends Node3D
 @onready var camera_3d: Camera3D = $Camera3D
 @onready var static_body_3d: StaticBody3D = $StaticBody3D
 @onready var pick_up_prompt = $PickUpPrompt
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+var sloved : bool = false
 var index = 0
-var idk : Vector2
+var is_playing : bool = false
 
-func _physics_process(delta: float) -> void:
-	if index == 1:
-		_pan_camera()
+
+func _ready() -> void:
+	camera_3d.global_position = Vector3(0, 2.0, 2.0)
+
+func _physics_process(_delta: float) -> void:
+	is_playing = animation_player.is_playing()
 
 func _input(_event: InputEvent) -> void: 
-	if Input.is_action_just_pressed("ESC"):
-		get_tree().change_scene_to_file("res://Scenes/World.tscn")
-
-func _on_static_body_3d_input_event(camera: Node, _event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if Input.is_action_just_pressed("LMB"):
-		if index <= 0:
-			var tween = create_tween()
-			tween.tween_property(camera, "global_position", Vector3(0,1,1), 1)
-			index += 1
+	if is_playing == false and Input.is_action_just_pressed("ESC"):
+		if index == 0:
+			get_tree().change_scene_to_file("res://Scenes/World.tscn")
 		else:
-			pick_up_prompt.on_item_pick_up(slot_data, static_body_3d )
-
-	if Input.is_action_just_pressed("RMB") and index >= 0:
-		var tween = create_tween()
-		tween.tween_property(camera, "global_position", Vector3(0,2,2),1)
-		index -= 1
+			index = 0
+			animation_player.play_backwards("camera_zoom")
+		
+func _on_static_body_3d_input_event(_camera: Node, _event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if is_playing == false:
+		if Input.is_action_just_pressed("LMB"):
+			if index <= 0:
+				index = 1
+				animation_player.play("camera_zoom")
+			else:
+				pick_up_prompt.on_item_pick_up(slot_data, static_body_3d)
+				
+		if Input.is_action_just_pressed("RMB"):
+			if index >= 1:
+				index = 0
+				animation_player.play_backwards("camera_zoom")
 
 func _pan_camera():
 	var window_size : Vector2i = get_window().size

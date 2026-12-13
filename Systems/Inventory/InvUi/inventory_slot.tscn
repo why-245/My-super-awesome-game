@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://ddt2jhoewcatg"]
+
+[ext_resource type="Script" uid="uid://6gaqqqqd2q6d" path="res://Systems/Inventory/InvUi/inventory_slot.gd" id="1_317ms"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvjyp"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5a1so"]
+
+[sub_resource type="Animation" id="Animation_0xhfb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4hwcv"]
+resource_name = "rotate_item"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.08726646, 0, 0), Vector3(0.08726646, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wtgrq"]
+_data = {
+&"RESET": SubResource("Animation_0xhfb"),
+&"rotate_item": SubResource("Animation_4hwcv")
+}
+
+[node name="InventorySlot" type="Button" unique_id=788182152 node_paths=PackedStringArray("icon_slot", "item_mesh")]
+offset_right = 200.0
+offset_bottom = 200.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_xvjyp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xvjyp")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_xvjyp")
+script = ExtResource("1_317ms")
+icon_slot = NodePath("TextureRect")
+item_mesh = NodePath("SubViewportContainer/SubViewport/MeshInstance3D")
+
+[node name="EquippedItem" type="Panel" parent="." unique_id=397217157]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5a1so")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=267980517]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.0
+offset_top = -41.0
+offset_right = 59.0
+offset_bottom = 59.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7999997, 0.79999995)
+expand_mode = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=792127048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1309759447]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(200, 200)
+render_target_update_mode = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport" unique_id=1086045307]
+root_node = NodePath("../MeshInstance3D")
+libraries/ = SubResource("AnimationLibrary_wtgrq")
+speed_scale = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=382392737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33852553, 1.5)
+cull_mask = 2
+projection = 1
+size = 2.7496226
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport" unique_id=520985530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.4)
+layers = 2
+
+[node name="ItemCount" type="Label" parent="." unique_id=1412072034]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38.0
+offset_top = -28.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0

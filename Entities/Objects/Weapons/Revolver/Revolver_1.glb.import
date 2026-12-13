@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bia43to8symvu"
+uid="uid://bqm6yj5o7fwt2"
 path="res://.godot/imported/Revolver_1.glb-2f98971f94ee970f6af6bc7fd8fc40d9.scn"
 
 [deps]
@@ -39,7 +39,13 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"nodes": {
+"PATH:Revolver": {
+"mesh_instance/cast_shadow": 0
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

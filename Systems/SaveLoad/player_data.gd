@@ -7,6 +7,7 @@ const KEY_TEST_GUN_AMMO_COUNT : String = "test_gun_ammo_count"
 @export var player_pos : Vector3
 @export var player_rotation : Vector3
 @export var player_inventory : InventoryData = InventoryData.new()
+@export var player_note_inventory : NoteInventory = NoteInventory.new()
 
 var save_path_binary : String = "SaveGame/save_file.save"
 

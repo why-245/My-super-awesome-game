@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cks5sus5gnkau"]
+
+[ext_resource type="Script" uid="uid://dq2hjog1gvj6b" path="res://Systems/Notes/TestNote/test_note.gd" id="1_kuvnv"]
+[ext_resource type="Script" uid="uid://b88swpug6ailr" path="res://Systems/Notes/note_data.gd" id="2_3tcdl"]
+[ext_resource type="PackedScene" uid="uid://bagi4twhdpqxb" path="res://Entities/Objects/label_3d.tscn" id="3_37tbw"]
+
+[sub_resource type="Resource" id="Resource_3tcdl"]
+script = ExtResource("2_3tcdl")
+header_text = "TEST"
+text = Array[String](["TESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTEST", "wdewfggeegagea"])
+metadata/_custom_type_script = "uid://b88swpug6ailr"
+
+[sub_resource type="BoxMesh" id="BoxMesh_jp0yl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qiycr"]
+size = Vector3(1, 2, 1)
+
+[node name="TestNote" type="StaticBody3D" unique_id=775326342 groups=["Notes"]]
+script = ExtResource("1_kuvnv")
+note_data = SubResource("Resource_3tcdl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1449228147]
+mesh = SubResource("BoxMesh_jp0yl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=952955693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_qiycr")
+
+[node name="Label3D" parent="." unique_id=1975442167 instance=ExtResource("3_37tbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81023085, 0)

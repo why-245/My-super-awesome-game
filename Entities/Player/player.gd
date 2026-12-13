@@ -3,6 +3,7 @@ class_name Player
 
 @export var aiming_ray : AimingRay
 @export var inventory_data : InventoryData = PlayerData.player_inventory
+@export var note_inventory : NoteInventory = PlayerData.player_note_inventory
 
 var SPEED = 5.0
 var sprint_speed = 10.00

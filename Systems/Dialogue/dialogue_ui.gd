@@ -1,7 +1,7 @@
 extends Control
 class_name DialogueUi
 
-@onready var player: Player = get_parent()
+@onready var player: Player = $"../.."
 
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -20,7 +20,7 @@ var speaker_names : Array[String]
 var speaker : StaticBody3D
 var can_continue : bool = true
 
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ESC"):
 		exit_dialogue()
 

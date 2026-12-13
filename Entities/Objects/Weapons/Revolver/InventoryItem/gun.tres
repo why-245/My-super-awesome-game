@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://be1brop5ihcb7" path="res://Systems/Inventory/Actions/equippable_action.gd" id="1_2ll1e"]
 [ext_resource type="Texture2D" uid="uid://vgv0fed2fvfs" path="res://missing_textures.1-1785952419.png" id="2_2ll1e"]
+[ext_resource type="Shader" uid="uid://b4l4hv74cw7he" path="res://Common/object_shader.gdshader" id="3_8016y"]
 [ext_resource type="PackedScene" uid="uid://bg4nd8vtqtr8g" path="res://Entities/Objects/Weapons/Revolver/EquippableItem/test_gun_inventory.tscn" id="3_gl8jb"]
 [ext_resource type="Script" uid="uid://bq5oou3a1atok" path="res://Systems/Inventory/item_data.gd" id="4_7x168"]
 [ext_resource type="Script" uid="uid://bwogat4tpt8fd" path="res://Systems/Inventory/slot_data.gd" id="5_ip8jm"]
@@ -10,12 +11,24 @@
 script = ExtResource("1_2ll1e")
 metadata/_custom_type_script = "uid://be1brop5ihcb7"
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_01df6"]
+render_priority = 0
+shader = ExtResource("3_8016y")
+shader_parameter/colour_texture = ExtResource("2_2ll1e")
+shader_parameter/vertex_wobble = 0.5999999865888
+shader_parameter/affine_mapping = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_gl8jb"]
+material = SubResource("ShaderMaterial_01df6")
+size = Vector3(1, 1.8283081, 1)
+
 [sub_resource type="Resource" id="Resource_nxhrf"]
 script = ExtResource("4_7x168")
 item_name = "TestGun"
 item_description = "s"
 stackable = true
 icon = ExtResource("2_2ll1e")
+item_mesh = SubResource("BoxMesh_gl8jb")
 action_data = SubResource("Resource_5lmw6")
 action_type = 2
 item_prefab = ExtResource("3_gl8jb")

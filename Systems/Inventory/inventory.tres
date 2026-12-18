@@ -5,5 +5,4 @@
 
 [resource]
 script = ExtResource("1_82goe")
-slot_datas = Array[ExtResource("2_1yo4c")]([null, null, null, null, null, null, null, null])
 metadata/_custom_type_script = "uid://0hsa6kjvd5i6"

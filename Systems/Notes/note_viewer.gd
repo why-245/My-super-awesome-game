@@ -19,7 +19,7 @@ func show_note(note : NoteData) -> void:
 	current_note = note
 	canvas_layer.visible = true
 	text_box.text = note.text[i]
-	header_box.text = note.header_text
+	_display_header()
 	page_count.text = str(int(note.text[i]) + 1) + "/" + str(note.text.size())
 	if note.text.size() > 1:
 		next_page.visible = true
@@ -42,7 +42,7 @@ func hide_note() -> void:
 
 func _update_page() -> void: 
 	text_box.text = current_note.text[i]
-	header_box.text = current_note.header_text
+	_display_header()
 	page_count.text = str(i + 1) + "/" + str(current_note.text.size())
 
 func _on_previous_page_pressed() -> void:
@@ -51,6 +51,13 @@ func _on_previous_page_pressed() -> void:
 		_update_page()
 
 func _on_next_page_pressed() -> void:
+	_display_header()
 	if i != current_note.text.size() -1:
 		i += 1
 		_update_page()
+
+func _display_header():
+	if current_note.header_text.size() > 1:
+		header_box.text = current_note.header_text[i]
+	else:
+		header_box.text = current_note.header_text[0]

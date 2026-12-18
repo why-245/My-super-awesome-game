@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NoteData" format=3 uid="uid://bkygvpi1tbxhl"]
+
+[ext_resource type="Script" uid="uid://b88swpug6ailr" path="res://Systems/Notes/note_data.gd" id="1_6r8eb"]
+
+[resource]
+script = ExtResource("1_6r8eb")
+note_name = "Test Note"
+header_text = Array[String](["Test Header 1"])
+text = Array[String](["TESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTESTTEST", "joigroijhergohrenujefgnojki"])
+metadata/_custom_type_script = "uid://b88swpug6ailr"

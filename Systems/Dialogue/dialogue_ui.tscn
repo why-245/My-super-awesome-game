@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1njxk5vj4hsq"]
 
-[ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="1_eavhk"]
-[ext_resource type="Script" uid="uid://c86aolpru0xlr" path="res://Systems/Dialogue/dialogue_ui.gd" id="1_i5s3c"]
+[ext_resource type="Script" uid="uid://c86aolpru0xlr" path="res://Systems/Dialogue/new folder/dialogue_ui.gd" id="1_r7sgo"]
+[ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="2_0tl4w"]
 
 [sub_resource type="Animation" id="Animation_eavhk"]
 tracks/0/type = "value"
@@ -46,7 +46,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_i5s3c")
+script = ExtResource("1_r7sgo")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=737664021]
 visible = false
@@ -83,8 +83,11 @@ offset_top = 820.0
 offset_right = 1190.0
 offset_bottom = 920.0
 theme_override_font_sizes/normal_font_size = 21
+bbcode_enabled = true
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat......."
+scroll_active = false
 visible_characters = 0
+visible_characters_behavior = 1
 visible_ratio = 0.0
 
 [node name="ContinueButton" type="TextureButton" parent="CanvasLayer" unique_id=1294842817]
@@ -102,7 +105,7 @@ offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(1.425707, 0.994662)
-texture_normal = ExtResource("1_eavhk")
+texture_normal = ExtResource("2_0tl4w")
 stretch_mode = 0
 
 [node name="YButton" type="Button" parent="CanvasLayer" unique_id=988537844]

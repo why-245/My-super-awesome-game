@@ -1,13 +1,12 @@
 extends Control
 
-signal exit_pressed()
-
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var text_box: RichTextLabel = $CanvasLayer/Panel/TextBox
 @onready var header_box: RichTextLabel = $CanvasLayer/Panel/HeaderBox
 @onready var page_count: RichTextLabel = $CanvasLayer/Panel/PageCount
 @onready var previous_page: Button = $CanvasLayer/Panel/PreviousPage
 @onready var next_page: Button = $CanvasLayer/Panel/NextPage
+@onready var temp_canvas_layer: CanvasLayer = $"../PlayerUi/CanvasLayer"
 
 var i : int = 0
 var current_note : NoteData
@@ -43,7 +42,9 @@ func hide_note() -> void:
 	previous_page.visible = false
 	previous_page.disabled = true
 	current_note = null
-	get_tree().paused = false
+	#change later
+	if !temp_canvas_layer.visible:
+		get_tree().paused = false
 
 func _update_page() -> void: 
 	text_box.text = current_note.text[i]
@@ -69,4 +70,3 @@ func _display_header() -> void:
 
 func _on_exit_pressed() -> void:
 	hide_note()
-	exit_pressed.emit()

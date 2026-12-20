@@ -116,9 +116,10 @@ script = ExtResource("8_ap3xn")
 z_index = 1
 layout_mode = 1
 
-[node name="PlayerUi" parent="Ui" unique_id=718482151 node_paths=PackedStringArray("note_ui") instance=ExtResource("8_lub02")]
+[node name="PlayerUi" parent="Ui" unique_id=718482151 node_paths=PackedStringArray("note_ui", "note_viewer") instance=ExtResource("8_lub02")]
 layout_mode = 1
 note_ui = NodePath("CanvasLayer/NoteUi/CanvasLayer")
+note_viewer = NodePath("../NoteViewer")
 
 [node name="CanvasLayer" parent="Ui/PlayerUi" index="0" unique_id=632148283]
 visible = true

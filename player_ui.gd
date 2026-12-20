@@ -4,6 +4,7 @@ extends Control
 
 @export var inv_ui : InventoryUI
 @export var note_ui : CanvasLayer
+@export var note_viewer : Control
 
 var current_menu
 
@@ -12,10 +13,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Inventory"):
-		if canvas_layer.visible:
+		if canvas_layer.visible and !note_viewer.get_child(0).visible:
 			_close_ui()
 			get_tree().paused = false
-		else:
+		elif !note_viewer.get_child(0).visible:
 			_open_ui()
 			get_tree().paused = true
 

@@ -2,7 +2,7 @@ extends Node3D
 
 @export var slot_data : SlotData
 
-@onready var camera_3d: Camera3D = $Camera3D
+@onready var stat_fps_camera: StaticFpsCamera = $StatFpsCamera
 @onready var static_body_3d: StaticBody3D = $StaticBody3D
 @onready var pick_up_prompt = $PickUpPrompt
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -10,13 +10,24 @@ extends Node3D
 var sloved : bool = false
 var index = 0
 var is_playing : bool = false
+var time : float = 0.0
 
+const TIME_PERIOD = 0.2
 
 func _ready() -> void:
-	camera_3d.global_position = Vector3(0, 2.0, 2.0)
+	stat_fps_camera.global_position = Vector3(0, 2.0, 2.0)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	is_playing = animation_player.is_playing()
+	
+	if index == 1 and !is_playing:
+		if stat_fps_camera.is_mouse_pos():
+			time += delta
+			if time > TIME_PERIOD:
+				stat_fps_camera.camera_rotate(delta)
+		else:
+			time = 0.0
+
 
 func _input(_event: InputEvent) -> void: 
 	if is_playing == false and Input.is_action_just_pressed("ESC"):

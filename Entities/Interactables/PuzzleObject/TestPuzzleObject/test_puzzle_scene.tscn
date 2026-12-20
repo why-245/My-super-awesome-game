@@ -7,6 +7,7 @@
 [ext_resource type="Shader" uid="uid://46gt7s52my6o" path="res://Common/post_processing.gdshader" id="5_p1734"]
 [ext_resource type="PackedScene" uid="uid://ddsxgevojs1ro" path="res://Systems/Interaction/pick_up_prompt.tscn" id="6_ee053"]
 [ext_resource type="Script" uid="uid://djlgvc4754cyl" path="res://Systems/Interaction/fps_pick_up_prompt.gd" id="7_vofjf"]
+[ext_resource type="PackedScene" uid="uid://d2e0yasai1hhq" path="res://stat_fps_camera.tscn" id="8_vofjf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jp0yl"]
 
@@ -15,10 +16,46 @@ render_priority = 0
 shader = ExtResource("3_qsbas")
 shader_parameter/colour_texture = ExtResource("4_p1734")
 shader_parameter/vertex_wobble = 1.0
-shader_parameter/affine_mapping = 0.2
+shader_parameter/affine_mapping = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_5a1so"]
 material = SubResource("ShaderMaterial_ee053")
+
+[sub_resource type="Animation" id="Animation_ee053"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StatFpsCamera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vofjf"]
+resource_name = "camera_zoom"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StatFpsCamera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 2, 2), Vector3(0, 1.5, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_owth5"]
+_data = {
+&"RESET": SubResource("Animation_ee053"),
+&"camera_zoom": SubResource("Animation_vofjf")
+}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vofjf"]
 render_priority = -1
@@ -28,70 +65,6 @@ shader_parameter/dithered_amount = 0.4
 [sub_resource type="QuadMesh" id="QuadMesh_5akmq"]
 flip_faces = true
 size = Vector2(2, 2)
-
-[sub_resource type="Animation" id="Animation_ee053"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Camera3D:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 1.2, 1.2)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Camera3D:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.5235988, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_5akmq"]
-resource_name = "camera_pan"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Camera3D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(-0.5235988, 0, 0), Vector3(-0.5235988, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_vofjf"]
-resource_name = "camera_zoom"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Camera3D:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 2, 2), Vector3(0, 1.2, 1.2)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_owth5"]
-_data = {
-&"RESET": SubResource("Animation_ee053"),
-&"camera_pan": SubResource("Animation_5akmq"),
-&"camera_zoom": SubResource("Animation_vofjf")
-}
 
 [node name="TestPuzzleScene" type="Node3D" unique_id=543975042]
 script = ExtResource("1_hlrnl")
@@ -105,18 +78,6 @@ shape = SubResource("BoxShape3D_jp0yl")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1603138414]
 mesh = SubResource("BoxMesh_5a1so")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=928468551]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 2, 2)
-cull_mask = 1048573
-
-[node name="ScreenQuad" type="MeshInstance3D" parent="Camera3D" unique_id=1944248904]
-process_priority = 1
-transform = Transform3D(1, 0, 0, 0, 0.88621676, -0.4632708, 0, 0.4632708, 0.88621676, 0, -2.9063013, 1.2424974)
-visible = false
-material_override = SubResource("ShaderMaterial_vofjf")
-extra_cull_margin = 16384.0
-mesh = SubResource("QuadMesh_5akmq")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=437660191]
 transform = Transform3D(0.33041495, 0.5877136, 0.7385247, 0.046620358, -0.79167914, 0.6091557, 0.9426837, -0.16684386, -0.28898203, 2.9234707, 3.7722814, -0.43567944)
@@ -133,6 +94,19 @@ visible = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1946954400]
 reset_on_save = false
 libraries/ = SubResource("AnimationLibrary_owth5")
+
+[node name="ScreenQuad" type="MeshInstance3D" parent="." unique_id=1944248904]
+process_priority = 1
+transform = Transform3D(1, 0, 0, 0, 0.9991216, 0.04190409, 0, -0.04190409, 0.9991216, 0, 0.10431814, 4.529185)
+material_override = SubResource("ShaderMaterial_vofjf")
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_5akmq")
+
+[node name="StatFpsCamera" parent="." unique_id=835584815 instance=ExtResource("8_vofjf")]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2, 2)
+camera_speed = 0.2
+max_vec = Vector3(-20, 20, 0)
+min_vec = Vector3(-45, -20, 0)
 
 [connection signal="input_event" from="StaticBody3D" to="." method="_on_static_body_3d_input_event"]
 

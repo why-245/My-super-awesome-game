@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://yc7hsucsqrx0"]
 
-[ext_resource type="PackedScene" uid="uid://c7u4wfjmtjda8" path="res://Systems/Dialogue/dialogue_trigger.tscn" id="1_a202f"]
+[ext_resource type="PackedScene" uid="uid://c7u4wfjmtjda8" path="res://Systems/Dialogue/new folder/dialogue_trigger.tscn" id="1_a202f"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_jp0yl"]
 

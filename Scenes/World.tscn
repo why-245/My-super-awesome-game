@@ -8,18 +8,19 @@
 [ext_resource type="PackedScene" uid="uid://bp3scjjaou7ky" path="res://Entities/Objects/Weapons/Revolver/InventoryItem/test_gun.tscn" id="5_p70al"]
 [ext_resource type="PackedScene" uid="uid://dncj2m1k0qelj" path="res://Entities/Interactables/test_interact.tscn" id="6_45d1s"]
 [ext_resource type="PackedScene" uid="uid://cks5sus5gnkau" path="res://Systems/Notes/TestNote/test_note.tscn" id="9_uo7di"]
+[ext_resource type="PackedScene" uid="uid://d2e0yasai1hhq" path="res://stat_fps_camera.tscn" id="10_7yo87"]
 [ext_resource type="PackedScene" uid="uid://bib1vc0pfo3y1" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle_object.tscn" id="10_kn06e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o3h3i"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_5cjrv"]
+[sub_resource type="Sky" id="Sky_kn06e"]
 sky_material = SubResource("ProceduralSkyMaterial_o3h3i")
 
 [sub_resource type="Environment" id="Environment_j0p05"]
 background_mode = 2
-sky = SubResource("Sky_5cjrv")
+sky = SubResource("Sky_kn06e")
 glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o06y3"]
@@ -78,3 +79,6 @@ outline_size = 18
 
 [node name="TestNote" parent="." unique_id=775326342 instance=ExtResource("9_uo7di")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34151077, 0.5, 4.2092605)
+
+[node name="FpsCamera" parent="." unique_id=835584815 instance=ExtResource("10_7yo87")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3040495, 3.2657094, 19.92002)

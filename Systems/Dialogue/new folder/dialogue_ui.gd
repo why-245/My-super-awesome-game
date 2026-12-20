@@ -24,16 +24,13 @@ func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ESC"):
 		exit_dialogue()
 
-func start_dialogue(dialogue_trigger : DialogueTrigger , object : StaticBody3D) -> void:
-	_paws()
-	speaker = object
-	dialogue_scene = dialogue_trigger
-	dialogue_texts = dialogue_scene.dialogue_texts
-	speaker_names = dialogue_scene.name_texts
+func start_dialogue(dialogue_trigger : DialogueTrigger, object : StaticBody3D) -> void:
+	player.can_move = false
+	set_dialogue(dialogue_trigger,object)
 	canvas_layer.visible = true
 	animation_player.play("RESET")
 	
-	if dialogue_scene.started != true:
+	if !dialogue_scene.started:
 		dialogue_scene.current_dialogue += 1
 		dialogue_scene.started = true
 		_show_continue_button()
@@ -43,6 +40,13 @@ func start_dialogue(dialogue_trigger : DialogueTrigger , object : StaticBody3D) 
 		object_dialogue()
 	elif speaker.is_in_group("DialogueCharacter"):
 		continue_character_dialogue()
+
+func set_dialogue(dialogue_trigger : DialogueTrigger, object : StaticBody3D) -> void:
+	speaker = object
+	dialogue_scene = dialogue_trigger
+	current_dialogue = dialogue_scene.current_dialogue
+	dialogue_texts = dialogue_scene.dialogue_texts
+	speaker_names = dialogue_scene.name_texts
 
 func object_dialogue() -> void:
 	if speaker.get_node("InteractionComponent").inventory_check(player.inventory_data) == true:
@@ -66,8 +70,7 @@ func continue_character_dialogue() -> void:
 func exit_dialogue():
 	animation_player.play("RESET")
 	canvas_layer.visible = false
-	_paws()
-
+	player.can_move = true
 func _on_continue_button_pressed() -> void:
 	if can_continue == true:
 		continue_object_dialogue()
@@ -85,6 +88,15 @@ func _on_y_button_pressed() -> void:
 func _on_n_button_pressed() -> void:
 	exit_dialogue()
 
+func _play_text_animation(text_length : int) -> void:
+	_set_text_speed(text_length)
+	animation_player.play("RESET")
+	animation_player.play("text_animation")
+
+func _set_text_speed(text_length : int) -> void:
+	var max_length = 325.0
+	animation_player.speed_scale = (max_length - text_length)/ max_length
+
 func _show_y_n_buttons() -> void:
 	n_button.disabled = false 
 	n_button.visible = true
@@ -100,18 +112,3 @@ func _show_continue_button() -> void:
 	y_button.visible = false
 	continue_button.disabled = false
 	continue_button.visible = true
-
-func _play_text_animation(text_length : int) -> void:
-	_set_text_speed(text_length)
-	animation_player.play("RESET")
-	animation_player.play("text_animation")
-
-func _set_text_speed(text_length : int) -> void:
-	var max_length = 325.0
-	animation_player.speed_scale = (max_length - text_length)/ max_length
-
-func _paws() -> void:
-	if get_tree().paused != true:
-		get_tree().paused = true
-	else: 
-		get_tree().paused = false

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d2e0yasai1hhq"]
+
+[ext_resource type="Script" uid="uid://dfpojir68mfxh" path="res://stat_fps_camera.gd" id="1_rsudn"]
+
+[node name="StatFpsCamera" type="Camera3D" unique_id=835584815]
+script = ExtResource("1_rsudn")

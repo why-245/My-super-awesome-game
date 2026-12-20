@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://yvrw8m7rjh0p"]
 
 [ext_resource type="Script" uid="uid://d1rom3jfhqayl" path="res://Systems/Notes/note_viewer.gd" id="1_jm7b4"]
+[ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="2_qqtro"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x1y6q"]
+bg_color = Color(0.004019165, 0.004019165, 0.004019165, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jm7b4"]
 bg_color = Color(0.13319641, 0.13319641, 0.13319635, 1)
 
 [node name="NoteViewer" type="Control" unique_id=2006691892]
 process_mode = 3
+z_index = 5
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,7 +21,16 @@ grow_vertical = 2
 script = ExtResource("1_jm7b4")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=228381799]
-visible = false
+layer = 2
+
+[node name="Panel2" type="Panel" parent="CanvasLayer" unique_id=1864313269]
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x1y6q")
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1982378055]
 anchors_preset = 8
@@ -51,11 +65,13 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -200.0
+offset_left = -175.0
 offset_top = 20.0
-offset_right = 200.0
-offset_bottom = 60.0
+offset_right = 175.0
+offset_bottom = 70.0
 grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 24
+vertical_alignment = 1
 
 [node name="PageCount" type="RichTextLabel" parent="CanvasLayer/Panel" unique_id=46258178]
 layout_mode = 1
@@ -72,7 +88,6 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [node name="PreviousPage" type="Button" parent="CanvasLayer/Panel" unique_id=2112559000]
-visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -86,7 +101,6 @@ disabled = true
 text = "Previous"
 
 [node name="NextPage" type="Button" parent="CanvasLayer/Panel" unique_id=238005112]
-visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -102,5 +116,15 @@ grow_vertical = 0
 disabled = true
 text = "Next"
 
+[node name="Exit" type="Button" parent="CanvasLayer/Panel" unique_id=2008873229]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 55.0
+offset_bottom = 55.0
+icon = ExtResource("2_qqtro")
+expand_icon = true
+
 [connection signal="pressed" from="CanvasLayer/Panel/PreviousPage" to="." method="_on_previous_page_pressed"]
 [connection signal="pressed" from="CanvasLayer/Panel/NextPage" to="." method="_on_next_page_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/Exit" to="." method="_on_exit_pressed"]

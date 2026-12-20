@@ -3,12 +3,37 @@
 [ext_resource type="Script" uid="uid://dvlshkfbpgu1x" path="res://Systems/Notes/Ui/note_ui.gd" id="1_cew7g"]
 
 [node name="NoteUi" type="Control" unique_id=1749736485]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_cew7g")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1800483473]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=788427579]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -690.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Control" unique_id=771149338]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control/ScrollContainer" unique_id=1305211915]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

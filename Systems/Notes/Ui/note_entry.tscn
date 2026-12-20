@@ -2,9 +2,15 @@
 
 [ext_resource type="Script" uid="uid://51goae01dtcu" path="res://Systems/Notes/Ui/note_entry.gd" id="1_wo2p3"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7a1se"]
+bg_color = Color(0.15376961, 0.15376961, 0.15376961, 1)
+
 [node name="NoteEntry" type="Button" unique_id=340594024]
-custom_minimum_size = Vector2(1000, 100)
+custom_minimum_size = Vector2(1280, 100)
 offset_right = 1000.0
 offset_bottom = 100.0
-text = "erhrehyerhsrhes"
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_7a1se")
 script = ExtResource("1_wo2p3")
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]

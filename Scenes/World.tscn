@@ -56,6 +56,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.1
 transform = Transform3D(0.01875167, 0, -0.99982417, 0, 1, 0, 0.99982417, 0, 0.01875167, -2.548298, 0.5, 0.7432959)
 
 [node name="Player" parent="." unique_id=779760721 instance=ExtResource("1_5a7ea")]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.095735, 0, -0.4361961)
 
 [node name="Door" parent="." unique_id=156282646 instance=ExtResource("6_45d1s")]

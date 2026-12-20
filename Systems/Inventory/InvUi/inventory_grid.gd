@@ -1,9 +1,10 @@
 extends Node
 
-@onready var player: Player = $"../../../.."
+
 @onready var inventory_controller: InventoryController = $"../.."
 
 @export var inventory_slot_prefab : PackedScene = preload("res://Systems/Inventory/InvUi/inventory_slot.tscn")
+@export var player: Player
 
 func set_inventory_data(inventory_data : InventoryData) -> void:
 	add_slots_to_inventory(inventory_data)

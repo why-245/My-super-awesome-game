@@ -8,6 +8,9 @@ extends Node
 
 var slot_data : SlotData
 
+func _ready() -> void:
+	_on_n_button_button_down()
+
 func _on_y_button_pressed() -> void:
 	get_tree().paused = false
 	canvas_layer.visible = false

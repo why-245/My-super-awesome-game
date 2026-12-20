@@ -1,6 +1,7 @@
 extends CharacterBody3D
 class_name Player
 
+@export var note_ui: Control
 @export var aiming_ray : AimingRay
 @export var inventory_data : InventoryData = PlayerData.player_inventory
 @export var note_inventory : NoteInventory = PlayerData.player_note_inventory
@@ -31,7 +32,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("RMB"):
 		look_at_aiming_ray()
 	
-	if Input.is_action_pressed("sprint"):
+	if Input.is_action_pressed("Sprint"):
 		current_speed = sprint_speed
 	else:
 		current_speed = SPEED

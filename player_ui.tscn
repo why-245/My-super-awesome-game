@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dtrp3l5b82rjv"]
+
+[ext_resource type="Script" uid="uid://c6h3gq0nd5qkm" path="res://player_ui.gd" id="1_lwipk"]
+[ext_resource type="PackedScene" uid="uid://6it3jvthg72k" path="res://Systems/Notes/Ui/note_ui.tscn" id="2_654h1"]
+[ext_resource type="PackedScene" uid="uid://du7ueoa7qc1o1" path="res://Systems/Inventory/InvUi/inventory_controller.tscn" id="3_pc08v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7a1se"]
+bg_color = Color(0.116940774, 0.116940774, 0.116940774, 1)
+
+[node name="PlayerUi" type="Control" unique_id=718482151 node_paths=PackedStringArray("inv_ui")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_lwipk")
+inv_ui = NodePath("CanvasLayer/InventoryController/InventoryUi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=632148283]
+visible = false
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1043499659]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 250.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7a1se")
+
+[node name="Test" type="Button" parent="CanvasLayer/Panel" unique_id=478931794]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = -50.0
+offset_right = 300.0
+offset_bottom = 50.0
+grow_vertical = 2
+focus_mode = 0
+text = "TEST"
+
+[node name="Inventory" type="Button" parent="CanvasLayer/Panel" unique_id=2093430484]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -50.0
+offset_right = 125.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+text = "Inventory"
+
+[node name="Notes" type="Button" parent="CanvasLayer/Panel" unique_id=374428284]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -50.0
+offset_right = -50.0
+offset_bottom = 50.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+text = "Notes"
+
+[node name="NoteUi" parent="CanvasLayer" unique_id=1749736485 instance=ExtResource("2_654h1")]
+
+[node name="CanvasLayer" parent="CanvasLayer/NoteUi" index="0" unique_id=1800483473]
+visible = false
+
+[node name="InventoryController" parent="CanvasLayer" unique_id=1294229111 instance=ExtResource("3_pc08v")]
+visible = false
+
+[node name="InventoryUi" parent="CanvasLayer/InventoryController" index="0" unique_id=1888918583]
+visible = false
+
+[connection signal="pressed" from="CanvasLayer/Panel/Inventory" to="." method="_on_inventory_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/Notes" to="." method="_on_notes_pressed"]
+
+[editable path="CanvasLayer/NoteUi"]
+[editable path="CanvasLayer/InventoryController"]

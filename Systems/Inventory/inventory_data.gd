@@ -19,7 +19,6 @@ func use_slot_data(slot_id : int, amount : int) -> void:
 func pick_up_slot_data(slot_data : SlotData) -> bool:
 	for index in slot_datas.size():
 		if slot_datas[index] and slot_datas[index].can_merge_with(slot_data):
-			print("sgegesegdgsesgeseg")
 			slot_datas[index].merge_with(slot_data)
 			inventory_updated.emit(self)
 			return true

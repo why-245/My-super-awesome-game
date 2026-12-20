@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="NoteInventory" format=3 uid="uid://bwtm6wbeb2sff"]
 
 [ext_resource type="Script" uid="uid://b88swpug6ailr" path="res://Systems/Notes/note_data.gd" id="1_k4s5a"]
+[ext_resource type="Resource" uid="uid://bkygvpi1tbxhl" path="res://Systems/Notes/TestNote/test_note_data.tres" id="2_5nove"]
 [ext_resource type="Script" uid="uid://w1ykhq5d233y" path="res://Systems/Notes/note_inventory.gd" id="2_gdxkm"]
 
 [resource]
 script = ExtResource("2_gdxkm")
+note_datas = Array[ExtResource("1_k4s5a")]([ExtResource("2_5nove"), ExtResource("2_5nove"), ExtResource("2_5nove")])
 metadata/_custom_type_script = "uid://w1ykhq5d233y"

@@ -21,14 +21,6 @@ func _unhandled_input(_event : InputEvent) -> void:
 	if Input.is_action_just_pressed('ui_left') and item_position > 0 and visible:
 		_update_inventory_position(-1)
 
-func _process(_delta: float) -> void:
-		if Input.is_action_just_pressed("inventory"):
-			if visible == true:
-				close_inventory()
-				get_tree().paused = false
-			else:
-				open_inventory()
-				get_tree().paused = true
 
 func _update_inventory_position(value: int) -> void:
 	item_position += value

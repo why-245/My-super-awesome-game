@@ -3,18 +3,17 @@ class_name InventoryController
 
 @onready var inventory_grid: Control = $InventoryUi/InventoryGrid
 @onready var context_menu: PopupMenu = PopupMenu.new()
-@onready var player: Player = $"../.."
-@onready var hand: Marker3D = $"../../Body/Hand"
-
 @onready var slot_datas : Array = player.inventory_data.slot_datas
 @onready var inventory_data : InventoryData = player.inventory_data
+
+@export var player: Player
+@export var hand: Marker3D
 
 var item_equipped : bool = false
 var equipped_item : Node3D
 
 func _ready() -> void:
 	set_player_inventory_data(player.inventory_data)
-	
 	context_menu.connect("id_pressed", Callable(self, "_on_context_menu_select"))
 	add_child(context_menu)
 
@@ -83,14 +82,3 @@ func equipp_slot_data(index : int) -> void:
 		return
 	var instance = slot_data.item_data.item_prefab.instantiate() as Node3D
 	on_item_equip(instance)
-
-func _on_status_pressed() -> void:
-	print("qawfrqwraf")
-
-
-func _on_inventory_pressed() -> void:
-	pass # Replace with function body.
-
-
-func _on_notes_pressed() -> void:
-	pass # Replace with function body.

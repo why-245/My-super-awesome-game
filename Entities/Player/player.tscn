@@ -5,12 +5,12 @@
 [ext_resource type="Shader" uid="uid://46gt7s52my6o" path="res://Common/post_processing.gdshader" id="3_lub02"]
 [ext_resource type="Shader" uid="uid://b4l4hv74cw7he" path="res://Common/object_shader.gdshader" id="3_x1y6q"]
 [ext_resource type="Script" uid="uid://clao4ce7hxqln" path="res://Entities/Player/aim_ray.gd" id="7_7a1se"]
+[ext_resource type="PackedScene" uid="uid://b1njxk5vj4hsq" path="res://Systems/Dialogue/dialogue_ui.tscn" id="7_ap3xn"]
+[ext_resource type="PackedScene" uid="uid://ddsxgevojs1ro" path="res://Systems/Interaction/pick_up_prompt.tscn" id="7_lub02"]
 [ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="8_7a1se"]
-[ext_resource type="PackedScene" uid="uid://ddsxgevojs1ro" path="res://Systems/Interaction/pick_up_prompt.tscn" id="9_lub02"]
-[ext_resource type="Script" uid="uid://p08rpprderws" path="res://Systems/Interaction/pick_up_prompt.gd" id="9_x1y6q"]
-[ext_resource type="PackedScene" uid="uid://du7ueoa7qc1o1" path="res://Systems/Inventory/InvUi/inventory_controller.tscn" id="10_ap3xn"]
-[ext_resource type="PackedScene" uid="uid://b1njxk5vj4hsq" path="res://Systems/Dialogue/dialogue_ui.tscn" id="10_x1y6q"]
-[ext_resource type="PackedScene" uid="uid://yvrw8m7rjh0p" path="res://Systems/Notes/note_viewer.tscn" id="11_ap3xn"]
+[ext_resource type="Script" uid="uid://p08rpprderws" path="res://Systems/Interaction/pick_up_prompt.gd" id="8_ap3xn"]
+[ext_resource type="PackedScene" uid="uid://dtrp3l5b82rjv" path="res://player_ui.tscn" id="8_lub02"]
+[ext_resource type="PackedScene" uid="uid://yvrw8m7rjh0p" path="res://Systems/Notes/note_viewer.tscn" id="8_x1y6q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5a1so"]
 render_priority = -1
@@ -43,17 +43,10 @@ shader_parameter/affine_mapping = 0.2
 [sub_resource type="SphereMesh" id="SphereMesh_qiycr"]
 material = SubResource("ShaderMaterial_lub02")
 
-[node name="Player" type="CharacterBody3D" unique_id=779760721 node_paths=PackedStringArray("aiming_ray")]
+[node name="Player" type="CharacterBody3D" unique_id=779760721 node_paths=PackedStringArray("note_ui", "aiming_ray")]
 script = ExtResource("1_l8h54")
+note_ui = NodePath("Ui/PlayerUi/CanvasLayer/NoteUi")
 aiming_ray = NodePath("AimingRay")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1221979310]
-unique_name_in_owner = true
-transform = Transform3D(1, 1.4771861e-07, -9.3542404e-08, -5.9487104e-09, 0.5634346, 0.8261607, 1.7474432e-07, -0.8261607, 0.5634346, 0, 6.266345, 3.233714)
-projection = 1
-fov = 104.06249
-size = 9.101
-far = 4000.8
 
 [node name="ScreenQuad" type="MeshInstance3D" parent="." unique_id=1502061037]
 material_override = SubResource("ShaderMaterial_5a1so")
@@ -84,7 +77,6 @@ mesh = SubResource("CapsuleMesh_jp0yl")
 [node name="InteractionRay" type="RayCast3D" parent="Body" unique_id=1062597944]
 unique_name_in_owner = true
 transform = Transform3D(127.758835, 7.988308e-07, -7.642741e-15, 0, -1.997077e-07, -0.9999999, -2.2338065e-05, 4.5687795, -4.3711385e-08, 6.775822e-08, -0.23598027, 0.38753188)
-visible = false
 collision_mask = 3
 hit_back_faces = false
 script = ExtResource("2_lu8i8")
@@ -96,30 +88,59 @@ mesh = SubResource("SphereMesh_qiycr")
 [node name="Hand" type="Marker3D" parent="Body" unique_id=634554010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7752155, 0, -0.15180354)
 
-[node name="Ui" type="Control" parent="." unique_id=844378028]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1221979310]
+unique_name_in_owner = true
+transform = Transform3D(1, 1.4771861e-07, -9.3542404e-08, -5.9487104e-09, 0.5634346, 0.8261607, 1.7474432e-07, -0.8261607, 0.5634346, 0, 6.266345, 3.233714)
+cull_mask = 1048573
+projection = 1
+fov = 104.06249
+size = 9.101
+far = 4000.8
+
+[node name="Ui" type="Control" parent="." unique_id=1508934546]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 
-[node name="InventoryController" parent="Ui" unique_id=1294229111 instance=ExtResource("10_ap3xn")]
-layout_mode = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="InventoryGrid" parent="Ui/InventoryController/InventoryUi" parent_id_path=PackedInt32Array(1294229111, 1888918583) index="2" unique_id=1156014012]
-metadata/_edit_use_anchors_ = true
-
-[node name="PickUpPrompt" parent="Ui" unique_id=481478896 instance=ExtResource("9_lub02")]
-layout_mode = 1
-script = ExtResource("9_x1y6q")
-
-[node name="DialogueUi" parent="Ui" unique_id=1072629136 instance=ExtResource("10_x1y6q")]
+[node name="DialogueUi" parent="Ui" unique_id=1072629136 instance=ExtResource("7_ap3xn")]
 layout_mode = 1
 
-[node name="NoteViewer" parent="Ui" unique_id=2006691892 instance=ExtResource("11_ap3xn")]
+[node name="PickUpPrompt" parent="Ui" unique_id=481478896 instance=ExtResource("7_lub02")]
+layout_mode = 1
+script = ExtResource("8_ap3xn")
+
+[node name="NoteViewer" parent="Ui" unique_id=2006691892 instance=ExtResource("8_x1y6q")]
+z_index = 1
 layout_mode = 1
 
-[editable path="Ui/InventoryController"]
+[node name="PlayerUi" parent="Ui" unique_id=718482151 node_paths=PackedStringArray("note_ui") instance=ExtResource("8_lub02")]
+layout_mode = 1
+note_ui = NodePath("CanvasLayer/NoteUi/CanvasLayer")
+
+[node name="CanvasLayer" parent="Ui/PlayerUi" index="0" unique_id=632148283]
+visible = true
+
+[node name="NoteUi" parent="Ui/PlayerUi/CanvasLayer" index="1" unique_id=1749736485 node_paths=PackedStringArray("note_viewer", "player")]
+visible = true
+note_viewer = NodePath("../../../NoteViewer")
+player = NodePath("../../../..")
+
+[node name="CanvasLayer" parent="Ui/PlayerUi/CanvasLayer/NoteUi" index="0" unique_id=1800483473]
+visible = true
+
+[node name="InventoryController" parent="Ui/PlayerUi/CanvasLayer" index="2" unique_id=1294229111 node_paths=PackedStringArray("player", "hand")]
+visible = true
+player = NodePath("../../../..")
+hand = NodePath("../../../../Body/Hand")
+
+[node name="InventoryGrid" parent="Ui/PlayerUi/CanvasLayer/InventoryController/InventoryUi" parent_id_path=PackedInt32Array(718482151, 1294229111, 1888918583) index="0" unique_id=1156014012 node_paths=PackedStringArray("player")]
+player = NodePath("../../../../../..")
+
+[editable path="Ui/PickUpPrompt"]
+[editable path="Ui/NoteViewer"]
+[editable path="Ui/PlayerUi"]
+[editable path="Ui/PlayerUi/CanvasLayer/NoteUi"]
+[editable path="Ui/PlayerUi/CanvasLayer/InventoryController"]

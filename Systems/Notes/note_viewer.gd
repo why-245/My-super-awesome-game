@@ -1,5 +1,7 @@
 extends Control
 
+signal exit_pressed()
+
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var text_box: RichTextLabel = $CanvasLayer/Panel/TextBox
 @onready var header_box: RichTextLabel = $CanvasLayer/Panel/HeaderBox
@@ -10,7 +12,10 @@ extends Control
 var i : int = 0
 var current_note : NoteData
 
-func _process(delta: float) -> void:
+func _ready() -> void:	
+	hide_note()
+
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ESC") and canvas_layer.visible == true:
 		hide_note()
 
@@ -56,8 +61,12 @@ func _on_next_page_pressed() -> void:
 		i += 1
 		_update_page()
 
-func _display_header():
+func _display_header() -> void:
 	if current_note.header_text.size() > 1:
 		header_box.text = current_note.header_text[i]
 	else:
 		header_box.text = current_note.header_text[0]
+
+func _on_exit_pressed() -> void:
+	hide_note()
+	exit_pressed.emit()

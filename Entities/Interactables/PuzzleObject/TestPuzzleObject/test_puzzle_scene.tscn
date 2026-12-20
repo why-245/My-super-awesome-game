@@ -7,7 +7,7 @@
 [ext_resource type="Shader" uid="uid://46gt7s52my6o" path="res://Common/post_processing.gdshader" id="5_p1734"]
 [ext_resource type="PackedScene" uid="uid://ddsxgevojs1ro" path="res://Systems/Interaction/pick_up_prompt.tscn" id="6_ee053"]
 [ext_resource type="Script" uid="uid://djlgvc4754cyl" path="res://Systems/Interaction/fps_pick_up_prompt.gd" id="7_vofjf"]
-[ext_resource type="PackedScene" uid="uid://d2e0yasai1hhq" path="res://stat_fps_camera.tscn" id="8_vofjf"]
+[ext_resource type="PackedScene" uid="uid://d2e0yasai1hhq" path="res://Systems/Fps/stat_fps_camera.tscn" id="8_vofjf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jp0yl"]
 
@@ -106,7 +106,7 @@ mesh = SubResource("QuadMesh_5akmq")
 transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2, 2)
 camera_speed = 0.2
 max_vec = Vector3(-20, 20, 0)
-min_vec = Vector3(-45, -20, 0)
+min_vec = Vector3(-45, -30, 0)
 
 [connection signal="input_event" from="StaticBody3D" to="." method="_on_static_body_3d_input_event"]
 

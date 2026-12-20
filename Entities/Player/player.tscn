@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ddsxgevojs1ro" path="res://Systems/Interaction/pick_up_prompt.tscn" id="7_lub02"]
 [ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="8_7a1se"]
 [ext_resource type="Script" uid="uid://p08rpprderws" path="res://Systems/Interaction/pick_up_prompt.gd" id="8_ap3xn"]
-[ext_resource type="PackedScene" uid="uid://dtrp3l5b82rjv" path="res://player_ui.tscn" id="8_lub02"]
+[ext_resource type="PackedScene" uid="uid://dtrp3l5b82rjv" path="res://Systems/PlayerUi/player_ui.tscn" id="8_lub02"]
 [ext_resource type="PackedScene" uid="uid://yvrw8m7rjh0p" path="res://Systems/Notes/note_viewer.tscn" id="8_x1y6q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5a1so"]

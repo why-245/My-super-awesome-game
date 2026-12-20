@@ -28,9 +28,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			time = 0.0
 
-
 func _input(_event: InputEvent) -> void: 
-	if is_playing == false and Input.is_action_just_pressed("ESC"):
+	if !is_playing and Input.is_action_just_pressed("ESC"):
 		if index == 0:
 			get_tree().change_scene_to_file("res://Scenes/World.tscn")
 		else:
@@ -38,14 +37,14 @@ func _input(_event: InputEvent) -> void:
 			animation_player.play_backwards("camera_zoom")
 		
 func _on_static_body_3d_input_event(_camera: Node, _event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if is_playing == false:
+	if !is_playing:
 		if Input.is_action_just_pressed("LMB"):
 			if index <= 0:
-				index = 1
 				animation_player.play("camera_zoom")
-			else:
+				index = 1
+			elif index == 1:
 				pick_up_prompt.on_item_pick_up(slot_data, static_body_3d)
-				
+	
 		if Input.is_action_just_pressed("RMB"):
 			if index >= 1:
 				index = 0

@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bp3scjjaou7ky" path="res://Entities/Objects/Weapons/Revolver/InventoryItem/test_gun.tscn" id="5_p70al"]
 [ext_resource type="PackedScene" uid="uid://dncj2m1k0qelj" path="res://Entities/Interactables/test_interact.tscn" id="6_45d1s"]
 [ext_resource type="PackedScene" uid="uid://cks5sus5gnkau" path="res://Systems/Notes/TestNote/test_note.tscn" id="9_uo7di"]
-[ext_resource type="PackedScene" uid="uid://d2e0yasai1hhq" path="res://stat_fps_camera.tscn" id="10_7yo87"]
+[ext_resource type="PackedScene" uid="uid://d2e0yasai1hhq" path="res://Systems/Fps/stat_fps_camera.tscn" id="10_7yo87"]
 [ext_resource type="PackedScene" uid="uid://bib1vc0pfo3y1" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle_object.tscn" id="10_kn06e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o3h3i"]

@@ -40,9 +40,7 @@ func _input(_event: InputEvent) -> void:
 		shoot()
 	if Input.is_action_just_pressed("reload") and can_shoot == true:
 		reload()
-	if Input.is_action_just_pressed("sprint"):
-		print(PlayerData.test_gun_ammo_count)
-		print(can_shoot)
+
 
 func reload():
 	can_shoot = false

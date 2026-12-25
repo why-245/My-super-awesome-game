@@ -27,7 +27,8 @@ func  _process(_delta: float) -> void:
 				player.note_inventory.pick_up_note(object.note_data)
 				
 			if object.is_in_group("DialogueObject"):
-				player.get_node("Ui/DialogueUi").start_dialogue(object.get_node("DialogueTrigger"), object)
+				object.get_node("DialogueTrigger").activate_dialogue(player)
+				#player.get_node("Ui/DialogueUi").start_dialogue(object.get_node("DialogueTrigger"), object)
 				
 			if object.is_in_group("PuzzleObject"):
 				player.update_player_pos()

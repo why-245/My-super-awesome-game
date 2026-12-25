@@ -1,10 +1,14 @@
 extends Node3D
 class_name DialogueTrigger
 
-@export var dialogue_texts : Array[String]
-@export var name_texts : Array[String]
-@export var speaker : Node3D
-@export var inv_check : int
+const DIALOGUE_SYSTEM_PREFAB = preload("res://Systems/Dialogue/dialogue_system.tscn")
 
-var current_dialogue : int = -1
-var started : bool = false
+@export var dialogue : Array[DE]
+
+func activate_dialogue(player : Player) -> void:
+	player.can_move = false
+	
+	var new_dialogue : DialogueSystem = DIALOGUE_SYSTEM_PREFAB.instantiate()
+	new_dialogue.player = player
+	new_dialogue.dialogue = dialogue
+	player.add_child(new_dialogue)

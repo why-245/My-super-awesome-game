@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://dln6w8bnsk8es"]
 
-[node name="DialogueButton" type="Control" unique_id=756011000]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ropar"]
+bg_color = Color(0.0019607844, 0.0019607844, 0.0019607844, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+
+[node name="DialogueButton" type="Button" unique_id=674459781]
+offset_right = 8.0
+offset_bottom = 8.0
 size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_ropar")

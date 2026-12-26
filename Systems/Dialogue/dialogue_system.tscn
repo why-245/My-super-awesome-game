@@ -5,6 +5,16 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33a73"]
 bg_color = Color(0.10822462, 0.10822462, 0.10822453, 1)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3igu4"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0hc8k"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+
 [sub_resource type="Animation" id="Animation_3igu4"]
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -60,6 +70,17 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_33a73")
 
+[node name="ButtonContainer" type="HBoxContainer" parent="Panel" unique_id=465183855]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -62.5
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=395975776]
 layout_mode = 1
 anchors_preset = 15
@@ -69,35 +90,22 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="SpeakerName" type="RichTextLabel" parent="Panel/VBoxContainer" unique_id=808384070]
-unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3igu4")
 bbcode_enabled = true
 
 [node name="DialogueBox" type="RichTextLabel" parent="Panel/VBoxContainer" unique_id=1046384372]
-unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0hc8k")
 bbcode_enabled = true
 scroll_active = false
 visible_characters = 0
 visible_characters_behavior = 1
 visible_ratio = 0.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=465183855]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ButtonContainer" type="Control" parent="Panel/HBoxContainer" unique_id=2064037198]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=959918030]
 unique_name_in_owner = true

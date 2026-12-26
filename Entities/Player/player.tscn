@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://46gt7s52my6o" path="res://Common/post_processing.gdshader" id="3_lub02"]
 [ext_resource type="Shader" uid="uid://b4l4hv74cw7he" path="res://Common/object_shader.gdshader" id="3_x1y6q"]
 [ext_resource type="Script" uid="uid://clao4ce7hxqln" path="res://Entities/Player/aim_ray.gd" id="7_7a1se"]
+[ext_resource type="PackedScene" uid="uid://dch26f8vri1wm" path="res://Systems/Dialogue/dialogue_system.tscn" id="7_ap3xn"]
 [ext_resource type="PackedScene" uid="uid://ddsxgevojs1ro" path="res://Systems/Interaction/pick_up_prompt.tscn" id="7_lub02"]
 [ext_resource type="Texture2D" uid="uid://mrbl5v4nsw2g" path="res://icon.svg" id="8_7a1se"]
 [ext_resource type="Script" uid="uid://p08rpprderws" path="res://Systems/Interaction/pick_up_prompt.gd" id="8_ap3xn"]
@@ -103,6 +104,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="DialogueSystem" parent="Ui" unique_id=253539543 instance=ExtResource("7_ap3xn")]
+layout_mode = 1
 
 [node name="PickUpPrompt" parent="Ui" unique_id=481478896 instance=ExtResource("7_lub02")]
 layout_mode = 1

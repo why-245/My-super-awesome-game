@@ -14,40 +14,40 @@ const DIALOGUE_BUTTON_PREFAB = preload("res://Systems/Dialogue/dialogue_button.t
 func _ready() -> void:
 	self.visible = false
 
-
-func _process(_delta: float) -> void:
-	if current_dialogue_item == dialogue.size():
-		player.can_move = true
-		queue_free()
-		can_continue = false
-		
+func dialgue_started() -> void:
+	if current_dialogue_item >= dialogue.size():
+		exit_dialogue()
+		return
 	
 	if can_continue:
 		can_continue = false
 		var i = dialogue[current_dialogue_item]
-		if i is DialogueFunction:
+		if i is DialogueText:
+			_text_resource(i)
+			self.visible = true
+		elif i is DialogueFunction:
 			_function_resource(i)
 			if i.hide_dialogue_box:
 				self.visible = false
 			else:
 				self.visible = true
-		
 		elif i is DialogueChoice:
 			_choice_resource(i)
 			self.visible = true
-		
-		elif i is DialogueText:
-			_text_resource(i)
-			self.visible = true
-		
-		else: 
+		else:
 			printerr("SOMETHING WENT WRONG")
 			current_dialogue_item += 1
 			can_continue = true
 
 func _function_resource(i : DialogueFunction) -> void:
+	if i.text != null:
+		var text_without_brackets : String = _text_without_brackets(i.text)
+		var total_length : int = text_without_brackets.length()
+		_play_text_animation(total_length)
+		await $AnimationPlayer.animation_finished
+	
 	var target_node = get_node(i.target_path)
-	if target_node.has_method(i.function_name):
+	if target_node and target_node.has_method(i.function_name):
 		if i.function_arguments.size() == 0:
 			target_node.call(i.function_name)
 		else:
@@ -89,12 +89,12 @@ func _choice_resource(i : DialogueChoice) -> void:
 		else:
 			dialogue_button_var.connect("pressed", _choice_button_pressed.bind(null, ""), CONNECT_ONE_SHOT)
 		
-		$Panel/HBoxContainer/ButtonContainer.add_child(dialogue_button_var)
-	$Panel/HBoxContainer/ButtonContainer.get_child(0).grab_focus()
+		$Panel/ButtonContainer.add_child(dialogue_button_var)
+	#$Panel/ButtonContainer.get_child(0).grab_focus()
 
 func _choice_button_pressed(target_node : Node, wait_for_signal_to_continue : String) -> void:
-	$Panel/HBoxContainer/ButtonContainer.visible = false
-	for i in %Panel/HBoxContainer/ButtonContainer.get_children():
+	$Panel/VBoxContainer/ButtonContainer.visible = false
+	for i in %Panel/VBoxContainer/ButtonContainer.get_children():
 		i.queue_free()
 	
 	if wait_for_signal_to_continue:
@@ -110,7 +110,6 @@ func _choice_button_pressed(target_node : Node, wait_for_signal_to_continue : St
 	can_continue = true
 
 func _text_resource(i : DialogueText) -> void:
-	dialogue_box.visible_ratio = 0
 	speaker_name.text = i.speaker_name
 	dialogue_box.text = i.text
 	
@@ -121,10 +120,9 @@ func _text_resource(i : DialogueText) -> void:
 	
 	while %AnimationPlayer.is_playing():
 		if Input.is_action_just_pressed("ui_accept"):
-			%AnimationPlayer.play("RESET")
+			%AnimationPlayer.stop()
 			dialogue_box.visible_ratio = 1
 			break
-		
 		await get_tree().process_frame
 		
 	while true:
@@ -133,6 +131,7 @@ func _text_resource(i : DialogueText) -> void:
 			if Input.is_action_just_pressed("ui_accept"):
 				current_dialogue_item += 1
 				can_continue = true
+				dialgue_started()
 
 func _text_without_brackets(text : String) -> String:
 	var result : String = ""
@@ -155,3 +154,13 @@ func _play_text_animation(text_length : int) -> void:
 	%AnimationPlayer.play("RESET")
 	%AnimationPlayer.speed_scale = (max_length - text_length) / max_length
 	%AnimationPlayer.play("TEXT_ANIMATION")
+
+func exit_dialogue():
+	self.visible = false
+	can_continue = true
+	player.can_move = true
+
+func start_dialogue():
+	self.visible = true
+	player.can_move = false
+	dialgue_started()

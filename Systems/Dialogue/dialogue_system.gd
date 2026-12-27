@@ -5,6 +5,7 @@ class_name DialogueSystem
 @onready var dialogue_box : RichTextLabel = $Panel/VBoxContainer/DialogueBox
 @onready var speaker_name : RichTextLabel = $Panel/VBoxContainer/SpeakerName
 
+var continue_button_pressed : bool = false
 var dialogue : Array[DE]
 var current_dialogue_item : int = 0
 var can_continue : bool = true
@@ -90,7 +91,7 @@ func _choice_resource(i : DialogueChoice) -> void:
 			dialogue_button_var.connect("pressed", _choice_button_pressed.bind(null, ""), CONNECT_ONE_SHOT)
 		
 		$Panel/ButtonContainer.add_child(dialogue_button_var)
-	#$Panel/ButtonContainer.get_child(0).grab_focus()
+	$Panel/ButtonContainer.get_child(0).grab_focus()
 
 func _choice_button_pressed(target_node : Node, wait_for_signal_to_continue : String) -> void:
 	$Panel/VBoxContainer/ButtonContainer.visible = false
@@ -118,20 +119,26 @@ func _text_resource(i : DialogueText) -> void:
 	
 	_play_text_animation(total_characters)
 	
-	while %AnimationPlayer.is_playing():
-		if Input.is_action_just_pressed("ui_accept"):
-			%AnimationPlayer.stop()
-			dialogue_box.visible_ratio = 1
-			break
+	var index : bool = true
+	
+	while index:
 		await get_tree().process_frame
-		
-	while true:
-		await get_tree().process_frame
-		if dialogue_box.visible_ratio == 1:
-			if Input.is_action_just_pressed("ui_accept"):
-				current_dialogue_item += 1
-				can_continue = true
-				dialgue_started()
+		if Input.is_action_just_pressed("ui_accept") or $ContinueButton.button_pressed:
+			#change, idk this seems very dumb
+			if $ContinueButton.button_pressed:
+				$ContinueButton.disabled = true
+				
+			if %AnimationPlayer.is_playing():
+				%AnimationPlayer.stop()
+				dialogue_box.visible_ratio = 1
+			else:
+					current_dialogue_item += 1
+					can_continue = true
+					index = false
+					dialgue_started()
+			
+			if $ContinueButton.disabled:
+				$ContinueButton.disabled = false
 
 func _text_without_brackets(text : String) -> String:
 	var result : String = ""
@@ -151,16 +158,25 @@ func _text_without_brackets(text : String) -> String:
 
 func _play_text_animation(text_length : int) -> void:
 	var max_length : float = 325.0
-	%AnimationPlayer.play("RESET")
 	%AnimationPlayer.speed_scale = (max_length - text_length) / max_length
 	%AnimationPlayer.play("TEXT_ANIMATION")
 
-func exit_dialogue():
+func exit_dialogue() -> void:
 	self.visible = false
 	can_continue = true
 	player.can_move = true
+	dialogue = []
+	current_dialogue_item = 0
+	dialogue_box.text = ""
+	speaker_name.text = ""
+	
+	for i : Button in $Panel/ButtonContainer.get_children():
+		i.queue_free()
 
-func start_dialogue():
+func start_dialogue(object_dialogue : Array[DE]) -> void:
 	self.visible = true
 	player.can_move = false
+	dialogue = object_dialogue
+	$Panel/VBoxContainer/SpeakerName.text = object_dialogue[0].speaker_name
+	await get_tree().create_timer(0.5).timeout
 	dialgue_started()

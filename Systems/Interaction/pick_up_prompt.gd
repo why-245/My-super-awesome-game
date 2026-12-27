@@ -8,6 +8,10 @@ extends Control
 var slot_data : SlotData
 var object : Node
 
+func _ready() -> void:
+	canvas_layer.visible = false
+	self.visible = false
+
 func _on_y_button_pressed() -> void:
 	get_tree().paused = false
 	canvas_layer.visible = false

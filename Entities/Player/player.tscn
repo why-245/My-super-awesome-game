@@ -105,16 +105,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DialogueSystem" parent="Ui" unique_id=253539543 instance=ExtResource("7_ap3xn")]
+[node name="DialogueSystem" parent="Ui" unique_id=253539543 node_paths=PackedStringArray("player") instance=ExtResource("7_ap3xn")]
 layout_mode = 1
+player = NodePath("../..")
 
 [node name="PickUpPrompt" parent="Ui" unique_id=481478896 instance=ExtResource("7_lub02")]
 layout_mode = 1
 script = ExtResource("8_ap3xn")
 
+[node name="CanvasLayer" parent="Ui/PickUpPrompt" index="0" unique_id=1114576001]
+visible = true
+
 [node name="NoteViewer" parent="Ui" unique_id=2006691892 instance=ExtResource("8_x1y6q")]
 z_index = 1
 layout_mode = 1
+mouse_filter = 2
 
 [node name="PlayerUi" parent="Ui" unique_id=718482151 node_paths=PackedStringArray("note_ui", "note_viewer") instance=ExtResource("8_lub02")]
 layout_mode = 1
@@ -140,6 +145,7 @@ hand = NodePath("../../../../Body/Hand")
 [node name="InventoryGrid" parent="Ui/PlayerUi/CanvasLayer/InventoryController/InventoryUi" parent_id_path=PackedInt32Array(718482151, 1294229111, 1888918583) index="0" unique_id=1156014012 node_paths=PackedStringArray("player")]
 player = NodePath("../../../../../..")
 
+[editable path="Ui/DialogueSystem"]
 [editable path="Ui/PickUpPrompt"]
 [editable path="Ui/NoteViewer"]
 [editable path="Ui/PlayerUi"]

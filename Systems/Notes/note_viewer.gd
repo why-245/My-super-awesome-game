@@ -33,6 +33,7 @@ func show_note(note : NoteData) -> void:
 
 func hide_note() -> void:
 	i = 0
+	self.visible = false
 	canvas_layer.visible = false
 	text_box.text = ""
 	header_box.text = ""

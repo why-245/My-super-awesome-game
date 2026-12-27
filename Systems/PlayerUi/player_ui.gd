@@ -21,6 +21,7 @@ func _process(_delta: float) -> void:
 			get_tree().paused = true
 
 func _close_ui() -> void:
+	self.visible = false
 	canvas_layer.visible = false
 	inv_ui.close_inventory()
 	note_ui.visible = false

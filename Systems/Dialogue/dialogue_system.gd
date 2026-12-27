@@ -1,11 +1,12 @@
 extends Node
 class_name DialogueSystem
 
-@export var player : Player
+@onready var player : Player = $"../.."
 @onready var dialogue_box : RichTextLabel = $Panel/VBoxContainer/DialogueBox
 @onready var speaker_name : RichTextLabel = $Panel/VBoxContainer/SpeakerName
+@onready var continue_button: Button = $ContinueButton
+@onready var button_container : HBoxContainer = $Panel/ButtonContainer
 
-var continue_button_pressed : bool = false
 var dialogue : Array[DE]
 var current_dialogue_item : int = 0
 var can_continue : bool = true
@@ -14,9 +15,11 @@ const DIALOGUE_BUTTON_PREFAB = preload("res://Systems/Dialogue/dialogue_button.t
 
 func _ready() -> void:
 	self.visible = false
+	print(self.get_path())
 
 func dialgue_started() -> void:
-	if current_dialogue_item >= dialogue.size():
+	
+	if current_dialogue_item >= dialogue.size() or can_continue == false:
 		exit_dialogue()
 		return
 	
@@ -42,6 +45,7 @@ func dialgue_started() -> void:
 
 func _function_resource(i : DialogueFunction) -> void:
 	if i.text != null:
+		dialogue_box.text = i.text
 		var text_without_brackets : String = _text_without_brackets(i.text)
 		var total_length : int = text_without_brackets.length()
 		_play_text_animation(total_length)
@@ -67,8 +71,15 @@ func _function_resource(i : DialogueFunction) -> void:
 	can_continue = true
 
 func _choice_resource(i : DialogueChoice) -> void:
-	dialogue_box.text = i.text
+	_hide_continue_button()
 	speaker_name.text = i.speaker_name
+	
+	if i.text != null:
+		dialogue_box.text = i.text
+		var text_without_brackets : String = _text_without_brackets(i.text)
+		var total_length : int = text_without_brackets.length()
+		_play_text_animation(total_length)
+		
 	
 	for item in i.choice_text.size():
 		var dialogue_button_var = DIALOGUE_BUTTON_PREFAB.instantiate()
@@ -90,12 +101,13 @@ func _choice_resource(i : DialogueChoice) -> void:
 		else:
 			dialogue_button_var.connect("pressed", _choice_button_pressed.bind(null, ""), CONNECT_ONE_SHOT)
 		
-		$Panel/ButtonContainer.add_child(dialogue_button_var)
-	$Panel/ButtonContainer.get_child(0).grab_focus()
+		button_container.add_child(dialogue_button_var)
+	button_container.get_child(0).grab_focus()
 
 func _choice_button_pressed(target_node : Node, wait_for_signal_to_continue : String) -> void:
-	$Panel/VBoxContainer/ButtonContainer.visible = false
-	for i in %Panel/VBoxContainer/ButtonContainer.get_children():
+	_hide_continue_button()
+	button_container.visible = false
+	for i : Button in button_container.get_children():
 		i.queue_free()
 	
 	if wait_for_signal_to_continue:
@@ -109,6 +121,7 @@ func _choice_button_pressed(target_node : Node, wait_for_signal_to_continue : St
 	
 	current_dialogue_item += 1
 	can_continue = true
+	dialgue_started()
 
 func _text_resource(i : DialogueText) -> void:
 	speaker_name.text = i.speaker_name
@@ -119,26 +132,18 @@ func _text_resource(i : DialogueText) -> void:
 	
 	_play_text_animation(total_characters)
 	
-	var index : bool = true
-	
-	while index:
-		await get_tree().process_frame
-		if Input.is_action_just_pressed("ui_accept") or $ContinueButton.button_pressed:
-			#change, idk this seems very dumb
-			if $ContinueButton.button_pressed:
-				$ContinueButton.disabled = true
-				
+	while true:
+		if Input.is_action_just_pressed("ui_accept") or continue_button.button_pressed:
+			_continue_button()
 			if %AnimationPlayer.is_playing():
 				%AnimationPlayer.stop()
 				dialogue_box.visible_ratio = 1
 			else:
 					current_dialogue_item += 1
 					can_continue = true
-					index = false
 					dialgue_started()
-			
-			if $ContinueButton.disabled:
-				$ContinueButton.disabled = false
+					break
+		await get_tree().process_frame
 
 func _text_without_brackets(text : String) -> String:
 	var result : String = ""
@@ -180,3 +185,32 @@ func start_dialogue(object_dialogue : Array[DE]) -> void:
 	$Panel/VBoxContainer/SpeakerName.text = object_dialogue[0].speaker_name
 	await get_tree().create_timer(0.5).timeout
 	dialgue_started()
+
+func next_dialogue(key : bool) -> void:
+	while true:
+		if Input.is_action_just_pressed("ui_accept") or continue_button.button_pressed:
+			_continue_button()
+			if key:
+				can_continue = true
+				dialgue_started()
+				break
+			else:
+				can_continue = false
+				dialgue_started()
+				break
+		await get_tree().process_frame
+
+func _hide_continue_button() -> void:
+	if !continue_button.visible:
+		continue_button.visible = true
+	else:
+		continue_button.visible = false
+
+func _continue_button():
+	#so the player can't hold the continue button and skip dialogue
+	#necessary because the input is checked in while loops 
+	#change later this seems dumb
+	if continue_button.button_pressed:
+		continue_button.disabled = true
+	if continue_button.disabled:
+		continue_button.disabled = false

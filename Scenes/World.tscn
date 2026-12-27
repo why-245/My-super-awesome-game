@@ -6,10 +6,21 @@
 [ext_resource type="PackedScene" uid="uid://b3uyeslqdc5pc" path="res://Entities/Objects/InventoryItems/test_object3D.tscn" id="3_5a7ea"]
 [ext_resource type="PackedScene" uid="uid://bo687mdoqyi4" path="res://Entities/Enemies/test_enemy.tscn" id="4_gjpho"]
 [ext_resource type="PackedScene" uid="uid://bp3scjjaou7ky" path="res://Entities/Objects/Weapons/Revolver/InventoryItem/test_gun.tscn" id="5_p70al"]
-[ext_resource type="PackedScene" uid="uid://dncj2m1k0qelj" path="res://Entities/Interactables/test_interact.tscn" id="6_45d1s"]
+[ext_resource type="Script" uid="uid://dcpll0arxrv05" path="res://Entities/Interactables/test_interact.gd" id="6_b5aes"]
+[ext_resource type="PackedScene" uid="uid://c7u4wfjmtjda8" path="res://Systems/Dialogue/new folder/dialogue_trigger.tscn" id="7_w0bku"]
+[ext_resource type="Script" uid="uid://b6x3dys08npob" path="res://Systems/Dialogue/dialogue_export.gd" id="8_0ao37"]
+[ext_resource type="Script" uid="uid://dc5f74ayygad4" path="res://Systems/Dialogue/dialogue_text.gd" id="9_d3ars"]
 [ext_resource type="PackedScene" uid="uid://cks5sus5gnkau" path="res://Systems/Notes/TestNote/test_note.tscn" id="9_uo7di"]
 [ext_resource type="PackedScene" uid="uid://d2e0yasai1hhq" path="res://Systems/Fps/stat_fps_camera.tscn" id="10_7yo87"]
 [ext_resource type="PackedScene" uid="uid://bib1vc0pfo3y1" path="res://Entities/Interactables/PuzzleObject/TestPuzzleObject/test_puzzle_object.tscn" id="10_kn06e"]
+[ext_resource type="Script" uid="uid://bwuyssddu5pfp" path="res://Systems/Dialogue/dialogue_function.gd" id="10_l11rc"]
+[ext_resource type="Script" uid="uid://cnpe4iva4c5lu" path="res://Systems/Dialogue/dialogue_choice.gd" id="11_w86vl"]
+[ext_resource type="Script" uid="uid://w3xfcma58lia" path="res://Systems/Interaction/interaction_component.gd" id="12_33kev"]
+[ext_resource type="Script" uid="uid://dielwuv262q2d" path="res://Systems/Inventory/Actions/key_action.gd" id="13_g01fq"]
+[ext_resource type="Texture2D" uid="uid://e3idfbsxkwu2" path="res://key.png" id="14_0bcf6"]
+[ext_resource type="Script" uid="uid://bq5oou3a1atok" path="res://Systems/Inventory/item_data.gd" id="15_y1bqn"]
+[ext_resource type="Shader" uid="uid://b4l4hv74cw7he" path="res://Common/object_shader.gdshader" id="16_7dsfl"]
+[ext_resource type="PackedScene" uid="uid://bagi4twhdpqxb" path="res://Entities/Objects/label_3d.tscn" id="17_mq4nq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o3h3i"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -31,6 +42,71 @@ material = SubResource("StandardMaterial3D_o06y3")
 size = Vector2(20, 20)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ex4vr"]
+
+[sub_resource type="Resource" id="Resource_371b6"]
+script = ExtResource("9_d3ars")
+speaker_name = "TEST DOOR"
+text = "A door stands infront of you"
+metadata/_custom_type_script = "uid://dc5f74ayygad4"
+
+[sub_resource type="Resource" id="Resource_ao4cr"]
+script = ExtResource("10_l11rc")
+text = "The door is locked"
+speaker_name = "TEST DOOR"
+target_path = "/root/World/Door"
+function_name = "on_inventory_check"
+metadata/_custom_type_script = "uid://bwuyssddu5pfp"
+
+[sub_resource type="Resource" id="Resource_w0bku"]
+script = ExtResource("10_l11rc")
+target_path = "/root/World/Door/InteractionComponent"
+function_name = "interact"
+metadata/_custom_type_script = "uid://bwuyssddu5pfp"
+
+[sub_resource type="Resource" id="Resource_0ao37"]
+script = ExtResource("10_l11rc")
+target_path = "/root/World/Player/Ui/DialogueSystem"
+function_name = "exit_dialogue"
+metadata/_custom_type_script = "uid://bwuyssddu5pfp"
+
+[sub_resource type="Resource" id="Resource_fuxrf"]
+script = ExtResource("11_w86vl")
+text = "Open the door"
+speaker_name = "Test Door"
+choice_text = Array[String](["Yes", "No"])
+choice_function_call = Array[ExtResource("10_l11rc")]([SubResource("Resource_w0bku"), SubResource("Resource_0ao37")])
+metadata/_custom_type_script = "uid://cnpe4iva4c5lu"
+
+[sub_resource type="Resource" id="Resource_vofjf"]
+script = ExtResource("9_d3ars")
+speaker_name = "Test Door"
+text = "You successfully opened the door"
+metadata/_custom_type_script = "uid://dc5f74ayygad4"
+
+[sub_resource type="Resource" id="Resource_ee053"]
+script = ExtResource("13_g01fq")
+metadata/_custom_type_script = "uid://dielwuv262q2d"
+
+[sub_resource type="Resource" id="Resource_n1aqv"]
+script = ExtResource("15_y1bqn")
+item_name = "TestKey"
+item_description = "A very cool loking key"
+icon = ExtResource("14_0bcf6")
+action_data = SubResource("Resource_ee053")
+action_type = 4
+metadata/_custom_type_script = "uid://bq5oou3a1atok"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_td28s"]
+render_priority = 0
+shader = ExtResource("16_7dsfl")
+shader_parameter/vertex_wobble = 1.0
+shader_parameter/affine_mapping = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qiycr"]
+material = SubResource("ShaderMaterial_td28s")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gwuso"]
+size = Vector3(1, 2, 1)
 
 [node name="World" type="Node3D" unique_id=1918096829]
 script = ExtResource("1_7yo87")
@@ -59,8 +135,26 @@ transform = Transform3D(0.01875167, 0, -0.99982417, 0, 1, 0, 0.99982417, 0, 0.01
 [node name="Player" parent="." unique_id=779760721 instance=ExtResource("1_5a7ea")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.095735, 0, -0.4361961)
 
-[node name="Door" parent="." unique_id=156282646 instance=ExtResource("6_45d1s")]
+[node name="Door" type="StaticBody3D" parent="." unique_id=156282646 groups=["DialogueObject", "Interactables"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8661013, 1, -4.308812)
+script = ExtResource("6_b5aes")
+
+[node name="DialogueTrigger" parent="Door" unique_id=714755734 instance=ExtResource("7_w0bku")]
+dialogue = Array[ExtResource("8_0ao37")]([SubResource("Resource_371b6"), SubResource("Resource_ao4cr"), SubResource("Resource_fuxrf"), SubResource("Resource_vofjf")])
+
+[node name="InteractionComponent" type="Node" parent="Door" unique_id=705658643]
+script = ExtResource("12_33kev")
+key = SubResource("Resource_n1aqv")
+metadata/_custom_type_script = "uid://w3xfcma58lia"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Door" unique_id=1331455199]
+mesh = SubResource("CylinderMesh_qiycr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door" unique_id=1904124737]
+shape = SubResource("BoxShape3D_gwuso")
+
+[node name="Label3D" parent="Door" unique_id=1975442167 instance=ExtResource("17_mq4nq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1355083, 0)
 
 [node name="IDKSOMETHINGIG" parent="." unique_id=1356959874 instance=ExtResource("3_5a7ea")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.229293, 0, 2.3514247)
@@ -82,4 +176,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34151077, 0.5, 4.2092605)
 [node name="FpsCamera" parent="." unique_id=835584815 instance=ExtResource("10_7yo87")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3040495, 3.2657094, 19.92002)
 
-[editable path="Door"]
+[connection signal="interacted" from="Door/InteractionComponent" to="Door" method="_on_interaction_component_interacted"]

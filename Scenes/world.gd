@@ -8,6 +8,4 @@ func _ready() -> void:
 	player.global_position = PlayerData.player_pos
 	player.inventory_data = PlayerData.player_inventory
 	player.note_inventory = PlayerData.player_note_inventory
-	
-	print(player.note_inventory.note_datas)
 	player.global_rotation = PlayerData.player_rotation

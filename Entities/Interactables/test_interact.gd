@@ -1,10 +1,17 @@
 extends StaticBody3D
 
-@onready var interaction_component: InteractionComponent = $InteractionComponent
-
 func _ready() -> void:
-	$DialogueTrigger.dialogue[1].target_path = $InteractionComponent.get_path()
+	$DialogueTrigger.dialogue[1].function_arguments.append(get_node("/root/World/Player"))
+
+func open_door() -> void:
+	queue_free()
+
+func on_inventory_check(player : Player) -> void:
+	if $InteractionComponent.inventory_check(player.inventory_data):
+		player.get_node("/root/World/Player/Ui/DialogueSystem").next_dialogue(true)
+	else: 
+		player.get_node("/root/World/Player/Ui/DialogueSystem").next_dialogue(false)
 
 
 func _on_interaction_component_interacted() -> void:
-	queue_free()
+	open_door()

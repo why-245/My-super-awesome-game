@@ -104,10 +104,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="DialogueSystem" parent="Ui" unique_id=253539543 node_paths=PackedStringArray("player") instance=ExtResource("7_ap3xn")]
+[node name="DialogueSystem" parent="Ui" unique_id=253539543 instance=ExtResource("7_ap3xn")]
 layout_mode = 1
-player = NodePath("../..")
 
 [node name="PickUpPrompt" parent="Ui" unique_id=481478896 instance=ExtResource("7_lub02")]
 layout_mode = 1
